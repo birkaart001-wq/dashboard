@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BIRKA ART · Конкуренты WB · 30 дней</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --pk:#C8325A;--pk2:#E8527A;--pkbg:#FDF0F4;--pkbr:#F5C0D0;
+  --dark:#12121E;--dark2:#1E1E32;
+  --g:#6B7280;--gb:#F3F4F6;--gbr:#E5E7EB;
+  --grn:#059669;--gnbg:#ECFDF5;
+  --amb:#D97706;--abbg:#FFFBEB;
+  --red:#DC2626;--rdbg:#FEF2F2;
+  --blu:#2563EB;--blbg:#EFF6FF;
+  --pur:#7C3AED;--pubg:#F5F3FF;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color:var(--dark);background:#EEEEF3;min-height:100vh}
+.page{max-width:960px;margin:0 auto;padding:16px}
+
+.hdr{background:var(--dark2);border-radius:16px;padding:1.5rem;color:#fff;margin-bottom:12px}
+.hdr-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:1rem}
+.logo-row{display:flex;align-items:center;gap:12px}
+.logo-box{width:44px;height:44px;background:var(--pk2);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#fff;flex-shrink:0}
+.hdr-name{font-size:20px;font-weight:700}
+.hdr-sub{font-size:12px;opacity:.5;margin-top:3px}
+.upd{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:5px 13px;font-size:11px;display:flex;align-items:center;gap:6px;white-space:nowrap;flex-shrink:0}
+.live{width:7px;height:7px;background:#34D399;border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.period-badge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:8px 14px;font-size:12px;color:rgba(255,255,255,.8)}
+.period-badge strong{color:#fff}
+
+.params{background:var(--pkbg);border:1px solid var(--pkbr);border-radius:12px;padding:9px 14px;margin-bottom:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:11px;color:#9B1F4E}
+.params strong{color:var(--pk);font-weight:700}
+.psep{color:var(--pkbr);font-size:16px}
+
+.sumrow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+@media(max-width:600px){.sumrow{grid-template-columns:repeat(2,1fr)}}
+.sc{background:#fff;border:1px solid var(--gbr);border-radius:12px;padding:12px 14px}
+.sc-l{font-size:10px;color:var(--g);margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px}
+.sc-v{font-size:20px;font-weight:700;line-height:1}
+.sc-d{font-size:11px;margin-top:4px}
+.up{color:var(--grn)}.dn{color:var(--red)}.neu{color:var(--g)}
+
+.card-wrap{background:#fff;border:1px solid var(--gbr);border-radius:16px;overflow:hidden;margin-bottom:12px}
+.catbar{display:flex;overflow-x:auto;border-bottom:2px solid var(--gbr);padding:0 1rem;scrollbar-width:none}
+.catbar::-webkit-scrollbar{display:none}
+.ct{padding:11px 14px;font-size:12px;font-weight:500;color:var(--g);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;white-space:nowrap;transition:all .15s}
+.ct.on{color:var(--pk);border-bottom-color:var(--pk);font-weight:700}
+
+.vtoggle{display:flex;gap:6px;padding:.75rem 1rem .5rem;align-items:center}
+.vl{font-size:11px;color:var(--g);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-right:4px}
+.vt{padding:6px 16px;font-size:12px;font-weight:500;border:1px solid var(--gbr);border-radius:8px;cursor:pointer;background:var(--gb);color:var(--g);transition:all .15s}
+.vt.on{background:var(--pk);color:#fff;border-color:var(--pk)}
+
+.mbox{background:var(--pkbg);border:1px solid var(--pkbr);border-radius:10px;padding:9px 14px;margin:0 1rem .75rem;font-size:11px;color:#9B1F4E;line-height:1.6}
+.mbox strong{color:var(--pk);font-weight:700}
+
+.insight{background:#F0FDF4;border:1px solid #BBF7D0;border-radius:10px;padding:10px 14px;margin:0 1rem .75rem;font-size:12px;color:#065F46;line-height:1.5}
+.insight strong{font-weight:700}
+
+.stitle{font-size:11px;font-weight:600;color:var(--g);text-transform:uppercase;letter-spacing:.6px;display:flex;align-items:center;gap:8px;padding:1rem 1rem .75rem}
+.cnt{background:var(--pk);color:#fff;font-size:10px;font-weight:700;padding:3px 10px;border-radius:10px;text-transform:none;letter-spacing:0}
+
+.plist{padding:0 1rem 1.25rem}
+.pc{background:#fff;border:1px solid var(--gbr);border-radius:14px;padding:11px;margin-bottom:9px;display:grid;grid-template-columns:26px 72px 1fr;gap:10px;transition:border-color .15s,box-shadow .15s;align-items:start}
+.pc:hover{border-color:var(--pkbr);box-shadow:0 2px 16px rgba(200,50,90,.07)}
+.rnk{width:26px;height:26px;border-radius:50%;background:var(--gb);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--g);flex-shrink:0;margin-top:2px}
+.r1{background:var(--pk);color:#fff}
+.r2{background:#374151;color:#fff}
+.r3{background:#92400E;color:#fff}
+.rba{background:var(--grn);color:#fff;font-size:14px}
+
+.pphoto{width:72px;height:72px;border-radius:10px;object-fit:cover;background:var(--gb);border:1px solid var(--gbr);display:block}
+.nophoto{width:72px;height:72px;border-radius:10px;background:var(--gb);border:1px solid var(--gbr);display:flex;align-items:center;justify-content:center;font-size:28px}
+
+.pn{font-size:13px;font-weight:600;line-height:1.3;color:var(--dark);margin-bottom:3px}
+.pb{font-size:11px;color:var(--g);margin-bottom:7px}
+.pb .brand{color:var(--pk);font-weight:600}
+.pb .you{color:var(--grn);font-weight:700}
+.wbl{font-size:10px;color:var(--blu);text-decoration:none;margin-left:4px}
+.wbl:hover{text-decoration:underline}
+
+.pmets{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:7px}
+@media(max-width:500px){.pmets{grid-template-columns:repeat(2,1fr)}}
+.pm{background:var(--gb);border-radius:8px;padding:6px 9px}
+.pm-l{font-size:9px;color:var(--g);text-transform:uppercase;letter-spacing:.4px;margin-bottom:2px}
+.pm-v{font-size:13px;font-weight:700}
+.g{color:var(--grn)}.a{color:var(--amb)}.r{color:var(--red)}
+
+.pfoot{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.tag{font-size:10px;padding:3px 9px;border-radius:10px;font-weight:500;white-space:nowrap}
+.tg{background:var(--gnbg);color:var(--grn)}
+.tb{background:var(--blbg);color:var(--blu)}
+.ta{background:var(--abbg);color:var(--amb)}
+.tr{background:var(--rdbg);color:var(--red)}
+.tp{background:var(--pubg);color:var(--pur)}
+.bw{display:flex;align-items:center;gap:5px;flex:1;min-width:80px}
+.bb{flex:1;height:4px;background:var(--gbr);border-radius:2px}
+.bf{height:100%;border-radius:2px}
+.bl{font-size:10px;color:var(--g)}
+
+.bc{background:#fff;border:1px solid var(--gbr);border-radius:14px;padding:13px 15px;margin-bottom:9px}
+.bc-h{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;gap:8px}
+.bn-r{display:flex;align-items:center;gap:10px}
+.bnum{width:28px;height:28px;border-radius:50%;background:var(--pk);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.bname{font-size:15px;font-weight:700}
+.bskus{font-size:11px;color:var(--g);margin-top:2px}
+.bmets{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+@media(max-width:500px){.bmets{grid-template-columns:repeat(2,1fr)}}
+
+.cat-section,.view-prod,.view-brand{display:none}
+.cat-section.on,.view-prod.on,.view-brand.on{display:block}
+
+.ft{text-align:center;font-size:11px;color:var(--g);padding:1.25rem 1rem;margin-top:8px;background:#fff;border-radius:12px;border:1px solid var(--gbr);line-height:1.8}
+.ft strong{color:var(--dark)}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="hdr">
+  <div class="hdr-top">
+    <div class="logo-row">
+      <div class="logo-box">BA</div>
+      <div>
+        <div class="hdr-name">BIRKA ART · Конкуренты WB</div>
+        <div class="hdr-sub">228 SKU · 5 категорий · Wildbox · Обновляется каждый понедельник</div>
+      </div>
+    </div>
+    <div class="upd"><span class="live"></span>Пн 30.06 — след. обновление</div>
+  </div>
+  <div class="period-badge">📅 Период: <strong>18.08.2025 — 16.09.2025 (30 дней)</strong> · Комиссия 35% · ДРР 8% · Налог 6%+НДС 7%</div>
+</div>
+
+<div class="params">
+  <strong>Комиссия</strong> 35%<span class="psep">·</span>
+  <strong>ДРР</strong> 8%<span class="psep">·</span>
+  <strong>Налог+НДС</strong> 13%<span class="psep">·</span>
+  <strong>Порог входа</strong> ×5 от СПП<span class="psep">·</span>
+  <strong>Логистика</strong> базовый тариф × коэф.склада × ИЛ + цена × ИРП
+</div>
+
+<div id="sum-byust" class="sumrow">
+  <div class="sc"><div class="sc-l">Выручка 30д</div><div class="sc-v">3,98 млрд</div><div class="sc-d up">👙 Бюстгальтеры</div></div>
+  <div class="sc"><div class="sc-l">Арт. с продажами</div><div class="sc-v">7 680</div><div class="sc-d neu">из 16 485</div></div>
+  <div class="sc"><div class="sc-l">Средний чек</div><div class="sc-v">1 410 ₽</div><div class="sc-d neu">Выкуп 56%</div></div>
+  <div class="sc"><div class="sc-l">Демпинг</div><div class="sc-v dn">Высокий 36%</div><div class="sc-d neu">осторожно!</div></div>
+</div>
+<div id="sum-kompl" class="sumrow" style="display:none">
+  <div class="sc"><div class="sc-l">Выручка 30д</div><div class="sc-v">1,66 млрд</div><div class="sc-d up">✨ Комплекты</div></div>
+  <div class="sc"><div class="sc-l">Арт. с продажами</div><div class="sc-v">4 452</div><div class="sc-d neu">из 11 184</div></div>
+  <div class="sc"><div class="sc-l">Средний чек</div><div class="sc-v">1 472 ₽</div><div class="sc-d up">Выкуп 70% ✓</div></div>
+  <div class="sc"><div class="sc-l">Демпинг</div><div class="sc-v a">Умеренный 22%</div><div class="sc-d neu">норма</div></div>
+</div>
+<div id="sum-bodi" class="sumrow" style="display:none">
+  <div class="sc"><div class="sc-l">Выручка 30д</div><div class="sc-v">1,53 млрд</div><div class="sc-d up">👗 Боди</div></div>
+  <div class="sc"><div class="sc-l">Арт. с продажами</div><div class="sc-v">3 494</div><div class="sc-d neu">из 6 565</div></div>
+  <div class="sc"><div class="sc-l">Средний чек</div><div class="sc-v">1 752 ₽</div><div class="sc-d neu">Выкуп 45%</div></div>
+  <div class="sc"><div class="sc-l">Демпинг</div><div class="sc-v up">Умеренный 16%</div><div class="sc-d neu">хорошо</div></div>
+</div>
+<div id="sum-trus-zh" class="sumrow" style="display:none">
+  <div class="sc"><div class="sc-l">Выручка 30д</div><div class="sc-v">3,38 млрд</div><div class="sc-d up">🩳 Трусы женские</div></div>
+  <div class="sc"><div class="sc-l">Арт. с продажами</div><div class="sc-v">7 799</div><div class="sc-d neu">из 15 579</div></div>
+  <div class="sc"><div class="sc-l">Средний чек</div><div class="sc-v">879 ₽</div><div class="sc-d up">Выкуп 72% ✓</div></div>
+  <div class="sc"><div class="sc-l">Демпинг</div><div class="sc-v up">Умеренный 17%</div><div class="sc-d neu">норма</div></div>
+</div>
+<div id="sum-trus-m" class="sumrow" style="display:none">
+  <div class="sc"><div class="sc-l">Выручка 30д</div><div class="sc-v">1,71 млрд</div><div class="sc-d up">🩲 Трусы мужские</div></div>
+  <div class="sc"><div class="sc-l">Арт. с продажами</div><div class="sc-v">3 840</div><div class="sc-d neu">из 16 196</div></div>
+  <div class="sc"><div class="sc-l">Средний чек</div><div class="sc-v">1 168 ₽</div><div class="sc-d up">Выкуп 80% ✓</div></div>
+  <div class="sc"><div class="sc-l">Демпинг</div><div class="sc-v up">Нет! 11%</div><div class="sc-d up">Лучшая кат.</div></div>
+</div>
+
+<div class="card-wrap">
+  <div class="catbar" id="catBar">
+    <div class="ct on" data-cat="byust">👙 Бюстгальтеры</div>
+    <div class="ct" data-cat="kompl">✨ Комплекты</div>
+    <div class="ct" data-cat="bodi">👗 Боди</div>
+    <div class="ct" data-cat="trus-zh">🩳 Трусы женские</div>
+    <div class="ct" data-cat="trus-m">🩲 Трусы мужские</div>
+  </div>
+  <div class="vtoggle">
+    <span class="vl">Показать:</span>
+    <div class="vt on" id="vP" onclick="sv('prod')">Топ-10 товары</div>
+    <div class="vt" id="vB" onclick="sv('brand')">Топ бренды</div>
+  </div>
+  <div class="mbox"><strong>Маржа =</strong> Выручка − (×35%) − (СПП×13%) − (доСПП×8%) − Логистика − Себестоимость · <strong>Порог: ×5 от СПП</strong></div>
+
+  <div class="view-prod on" id="viewProd">
+    <div class="cat-section on" id="p-byust">
+      <div class="stitle">Топ-10 товаров <span class="cnt">Бюстгальтеры · 30 дней · 18.08–16.09.2025</span></div>
+      <div class="insight">💡 <strong>Стратегия BODY BRA:</strong> 1 артикул × 3 цвета = 3 позиции в топ-10 (позиции 5, 7, 8). 136 млн ₽ за квартал. Скопировать для BIBI!</div>
+      <div class="plist">
+        <div class="pc">
+          <div class="rnk r1">1</div>
+          <img class="pphoto" src="https://basket-10.wbbasket.ru/vol1881/part188153/188153771/images/big/1.webp" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="фото" loading="lazy"/>
+          <div class="nophoto" style="display:none">🧺</div>
+          <div>
+            <div class="pn">Бюстгальтер бесшовный без косточек топ спортивный</div>
+            <div class="pb">Бренд: <span class="brand">—</span> · ИП Корзон А.Е. · арт. 188153771 <a class="wbl" href="https://www.wildberries.ru/catalog/188153771/detail.aspx" target="_blank">↗ WB</a></div>
+            <div class="pmets">
+              <div class="pm"><div class="pm-l">Выручка/мес</div><div class="pm-v">18,85 млн ₽</div></div>
+              <div class="pm"><div class="pm-l">Цена без СПП</div><div class="pm-v">1 846 ₽</div></div>
+              <div class="pm"><div class="pm-l">Заказы</div><div class="pm-v">10 508 шт.</div></div>
+              <div class="pm"><div class="pm-l">% выкупа</div><div class="pm-v a">56%</div></div>
+              <div class="pm"><div class="pm-l">Маржа ~</div><div class="pm-v g">≈19%</div></div>
+              <div class="pm"><div class="pm-l">Доп.</div><div class="pm-v" style="font-size:11px">Скидка 67%</div></div>
+            </div>
+            <div class="pfoot">
+              <span class="tag tr">❌ Нет аналога</span><span class="tag tb">Масс без бренда</span>
+              <div class="bw"><span class="bl">Выкуп</span><div class="bb"><div class="bf" style="width:56%;background:#D97706"></div></div><span class="bl">56%</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pc">
+          <div class="rnk r2">2</div>
+          <img class="pphoto" src="https://basket-12.wbbasket.ru/vol2391/part239142/239142732/images/big/1.webp" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="фото" loading="lazy"/>
+          <div class="nophoto" style="display:none">🧺</div>
+          <div>
+            <div class="pn">Бесшовный бюстгальтер без косточек</div>
+            <div class="pb">Бренд: <span class="brand">NEXLU</span> · ИП Гронек Н.А. · арт. 239142732 <a class="wbl" href="https://www.wildberries.ru/catalog/239142732/detail.aspx" target="_blank">↗ WB</a></div>
+            <div class="pmets">
+              <div class="pm"><div class="pm-l">Выручка/мес</div><div class="pm-v">14,17 млн ₽</div></div>
+              <div class="pm"><div class="pm-l">Цена без СПП</div><div class="pm-v">1 254 ₽</div></div>
+              <div class="pm"><div class="pm-l">Заказы</div><div class="pm-v">11 509 шт.</div></div>
+              <div class="pm"><div class="pm-l">% выкупа</div><div class="pm-v a">56%</div></div>
+              <div class="pm"><div class="pm-l">Маржа ~</div><div class="pm-v g">≈18%</div></div>
+              <div class="pm"><div class="pm-l">Доп.</div><div class="pm-v" style="font-size:11px">Новинка фев 2025</div></div>
+            </div>
+            <div class="pfoot">
+              <span class="tag ta">⚠️ BIBI конкурент</span>
+              <div class="bw"><span class="bl">Выкуп</span><div class="bb"><div class="bf" style="width:56%;background:#D97706"></div></div><span class="bl">56%</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pc">
+          <div class="rnk r3">3</div>
+          <img class="pphoto" src="https://basket-04.wbbasket.ru/vol622/part62202/62202220/images/big/1.webp" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="фото" loading="lazy"/>
+          <div class="nophoto" style="display:none">🧺</div>
+          <div>
+            <div class="pn">Бюстгальтер пушап на косточках со стрепами</div>
+            <div class="pb">Бренд: <span class="brand">Gimelim</span> · ИП Маркина Ю.Н. · арт. 62202220 <a class="wbl" href="https://www.wildberries.ru/catalog/62202220/detail.aspx" target="_blank">↗ WB</a></div>
+            <div class="pmets">
+              <div class="pm"><div class="pm-l">Выручка/мес</div><div class="pm-v">11,59 млн ₽</div></div>
+              <div class="pm"><div class="pm-l">Цена без СПП</div><div class="pm-v">3 517 ₽</div></div>
+              <div class="pm"><div class="pm-l">Заказы</div><div class="pm-v">3 762 шт.</div></div>
+              <div class="pm"><div class="pm-l">% выкупа</div><div class="pm-v a">56%</div></div>
+              <div class="pm"><div class="pm-l">Маржа ~</div><div class="pm-v g">≈21%</div></div>
+              <div class="pm"><div class="pm-l">Доп.</div><div class="pm-v" style="font-size:11px">Скидка 55%</div></div>
+            </div>
+            <div class="pfoot">
+              <span class="tag tr">❌ Нет аналога</span><span class="tag tp">Пушап — ниша</span>
+              <div class="bw"><span class="bl">Выкуп</span><div class="bb"><div class="bf" style="width:56%;background:#D97706"></div></div><span class="bl">56%</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pc">
+          <div class="rnk ">4</div>
+          <img class="pphoto" src="https://basket-10.wbbasket.ru/vol1747/part174733/174733650/images/big/1.webp" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="фото" loading="lazy"/>
+          <div class="nophoto" style="display:none">🧺</div>
+          <div>
+            <div class="pn">Бюстгальтер женский без косточек поролона</div>
+            <div class="pb">Бренд: <span class="brand">BrasDreams</span> · ИП Ашбергер А.А. · арт. 174733650 <a class="wbl" href="https://www.wildberries.ru/catalog/174733650/detail.aspx" target="_blank">↗ WB</a></div>
+            <div class="pmets">
+              <div class="pm"><div class="pm-l">Выручка/мес</div><div class="pm-v">10,30 млн ₽</div></div>
+              <div class="pm"><div class="pm-l">Цена без СПП</div><div class="pm-v">1 187 ₽</div></div>
+              <div class="pm"><div class="pm-l">Заказы</div><div class="pm-v">9 089 шт.</div></div>
+              <div class="pm"><div class="pm-l">% выкупа</div><div class="pm-v a">56%</div></div>
+              <div class="pm"><div class="pm-l">Маржа ~</div><div class="pm-v g">≈17%</div></div>
+              <div class="pm"><div class="pm-l">Доп.</div><div class="pm-v" style="font-size:11px">Скидка 70%</div></div>
+            </div>
+            <div class="pfoot">
+              <span class="tag ta">⚠️ BIBI похож</span>
+              <div class="bw"><span class="bl">Выкуп</span><div class="bb"><div class="bf" style="width:56%;background:#D97706"></div></div><span class="bl">56%</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pc">
+          <div class="rnk ">5</div>
+          <img class="pphoto" src="https://basket-15.wbbasket.ru/vol3068/part306838/306838332/images/big/1.webp" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="фото" loading="lazy"/>
+          <div class="nophoto" style="display:none">🧺</div>
+          <div>
+            <div class="pn">Бюстгальтер бесшовный гладкий с чашками</div>
+            <div class="pb">Бренд: <span class="brand">BODY BRA</span> · ИП Вороничева С.В. · арт. 306838332 <a class="wbl" href="https://www.wildberries.ru/catalog/306838332/detail.aspx" target="_blank">↗ WB</a></div>
+            <div class="pmets">
+              <div class="pm"><div class="pm-l">Выручка/мес</div><div class="pm-v">8,91 млн ₽</div></div>
+              <div class="pm"><div class="pm-l">Цена без СПП</div><div class="pm-v">2 964 ₽</div></div>
+              <div class="pm"><div class="pm-l">Заказы</div><div class="pm-v">3 164 шт.</div></div>
+              <div class="pm"><div class="pm-l">% выкупа</div><div class="pm-v a">56%</div></div>
+              <div class="pm"><div class="pm-l">Маржа ~</div><div class="pm-v g">≈20%</div></div>
+              <div class="pm"><div class="pm-l">Доп.</div><div class="pm-v" style="font-size:11px">Упущ. 2,96 млн!</div></div>
+            </div>
+            <div class="pfoot">
+              <span class="tag tr">❌ Нет аналога</span><span class="tag tp">997 шт. упущено</span>
+              <div class="bw"><span class="bl">Выкуп</span><div class="bb"><div class="bf" style="width:56%;background:#D97706"></div></div><span class="bl">56%</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pc">
+          <div class="rnk ">6</div>
+          <img class="pphoto" src="https://basket-08.wbbasket.ru/vol1411/part141152/141152145/images/big/1.webp" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="фото" loading="lazy"/>
+          <div class="nophoto" style="display:none">🧺</div>
+          <div>
+            <div class="pn">Бюстгальтер без косточек бесшовный черный</div>
+            <div class="pb">Бренд: <span class="brand">I.RE.KO</span> · i.RE.KO · арт. 141152145 <a class="wbl" href="https://www.wildberries.ru/catalog/141152145/detail.aspx" target="_blank">↗ WB</a></div>
+            <div class="pmets">
+              <div class="pm"><div class="pm-l">Выручка/мес</div><div class="pm-v">8,73 млн ₽</div></div>
+              <div class="pm"><div class="pm-l">Цена без СПП</div><div class="pm-v">1 772 ₽</div></div>
+              <div class="pm"><div class="pm-l">Заказы</div><div class="pm-v">4 957 шт.</div></div>
+              <div class="pm"><div class="pm-l">% выкупа</div><div class="pm-v a">56%</div></div>
+              <div class="pm"><div class="pm-l">Маржа ~</div><div class="pm-v g">≈19%</div></div>
+              <div class="pm"><div class="pm-l">Доп.</div><div class="pm-v" style="font-size:11px">Скидка 64%</div></div>
+            </div>
+            <div class="pfoot">
+              <span class="tag tr">❌ Нет аналога</span>
+              <div class="bw"><span class="bl">Выкуп</span><div class="bb"><div class="bf" style="width:56%;background:#D97706"></div></div><span class="bl">56%</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pc">
+          <div class="rnk ">7</div>
+          <img class="pphoto" src="https://basket-16.wbbasket.ru/vol3204/part320486/320486531/images/big/1.webp" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="фото" loading="lazy"/>
+          <div class="nophoto" style="display:none">🧺</div>
+          <div>
+            <div class="pn">Бюстгальтер бесшовный гладкий с чашками (цв.2)</div>
+            <div class="pb">Бренд: <span class="brand">BODY BRA</span> · ИП Вороничева С.В. · арт. 320486531 <a class="wbl" href="https://www.wildberries.ru/catalog/320486531/detail.aspx" target="_blank">↗ WB</a></div>
+            <div class="pmets">
+              <div class="pm"><div class="pm-l">Выручка/мес</div><div class="pm-v">8,45 млн ₽</div></div>
+              <div class="pm"><div class="pm-l">Цена без СПП</div><div class="pm-v">2 954 ₽</div></div>
+              <div class="pm"><div class="pm-l">Заказы</div><div class="pm-v">2 982 шт.</div></div>
+              <div class="pm"><div class="pm-l">% выкупа</div><div class="pm-v a">56%</div></div>
+              <div class="pm"><div class="pm-l">Маржа ~</div><div class="pm-v g">≈20%</div></div>
+              <div class="pm"><div class="pm-l">Доп.</div><div class="pm-v" style="font-size:11px">Скидка 39%</div></div>
+            </div>
+            <div class="pfoot">
+              <span class="tag tp">BODY BRA 2× в топ!</span>
+              <div class="bw"><span class="bl">Выкуп</span><div class="bb"><div class="bf" style="width:56%;background:#D97706"></div></div><span class="bl">56%</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pc">
+          <div class="rnk ">8</div>
+          <img class="pphoto" src="https://basket-18.wbbasket.ru/vol3697/part369714/369714325/images/big/1.webp" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="фото" loading="lazy"/>
+          <div class="nophoto" style="display:none">🧺</div>
+          <div>
+            <div class="pn">Бюстгальтер бесшовный гладкий с чашками (цв.3)</div>
+            <div class="pb">Бренд: <span class="brand">BODY BRA</span> · ИП Вороничева С.В. · арт. 369714325 <a class="wbl" href="https://www.wildberries.ru/catalog/369714325/detail.aspx" target="_blank">↗ WB</a></div>
+            <div class="pmets">
+              <div class="pm"><div class="pm-l">Выручка/мес</div><div class="pm-v">8,44 млн ₽</div></div>
+              <div class="pm"><div class="pm-l">Цена без СПП</div><div class="pm-v">2 950 ₽</div></div>
+              <div class="pm"><div class="pm-l">Заказы</div><div class="pm-v">2 980 шт.</div></div>
+              <div class="pm"><div class="pm-l">% выкупа</div><div class="pm-v a">56%</div></div>
+              <div class="pm"><div class="pm-l">Маржа ~</div><div class="pm-v g">≈20%</div></div>
+              <div class="pm"><div class="pm-l">Доп.</div><div class="pm-v" style="font-size:11px">Скидка 39%</div></div>
+            </div>
+            <div class="pfoot">
+              <span class="tag tp">BODY BRA 3× в топ!</span>
+              <div class="bw"><span class="bl">Выкуп</span><div class="bb"><div class="bf" style="width:56%;background:#D97706"></div></div><span class="bl">56%</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pc">
+          <div class="rnk ">9</div>
+          <img class="pphoto" src="https://basket-10.wbbasket.ru/vol1880/part188085/188085774/images/big/1.webp" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="фото" loading="lazy"/>
+          <div class="nophoto" style="display:none">🧺</div>
+          <div>
+            <div class="pn">Бюстгальтер бесшовный без косточек (цв.2)</div>
+            <div class="pb">Бренд: <span class="brand">—</span> · ИП Корзон А.Е. · арт. 188085774 <a class="wbl" href="https://www.wildberries.ru/catalog/188085774/detail.aspx" target="_blank">↗ WB</a></div>
+            <div class="pmets">
+              <div class="pm"><div class="pm-l">Выручка/мес</div><div class="pm-v">8,44 млн ₽</div></div>
+              <div class="pm"><div class="pm-l">Цена без СПП</div><div class="pm-v">1 848 ₽</div></div>
+              <div class="pm"><div class="pm-l">Заказы</div><div class="pm-v">4 742 шт.</div></div>
+              <div class="pm"><div class="pm-l">% выкупа</div><div class="pm-v a">56%</div></div>
+              <div class="pm"><div class="pm-l">Маржа ~</div><div class="pm-v g">≈19%</div></div>
+              <div class="pm"><div class="pm-l">Доп.</div><div class="pm-v" style="font-size:11px">Скидка 67%</div></div>
+            </div>
+            <div class="pfoot">
+              <span class="tag tr">❌ Нет аналога</span>
+              <div class="bw"><span class="bl">Выкуп</span><div class="bb"><div class="bf" style="width:56%;background:#D97706"></div></div><span class="bl">56%</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pc">
+          <div class="rnk ">10</div>
+          <img class="pphoto" src="https://basket-12.wbbasket.ru/vol2402/part240209/240209509/images/big/1.webp" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="фото" loading="lazy"/>
+          <div class="nophoto" style="display:none">🧺</div>
+          <div>
+            <div class="pn">Бюстгальтер без косточек большие размеры</div>
+            <div class="pb">Бренд: <span class="brand">WILDFREE</span> · ИП Бородинская А.Ю. · арт. 240209509 <a class="wbl" href="https://www.wildberries.ru/catalog/240209509/detail.aspx" target="_blank">↗ WB</a></div>
+            <div class="pmets">
+              <div class="pm"><div class="pm-l">Выручка/мес</div><div class="pm-v">7,23 млн ₽</div></div>
+              <div class="pm"><div class="pm-l">Цена без СПП</div><div class="pm-v">2 058 ₽</div></div>
+              <div class="pm"><div class="pm-l">Заказы</div><div class="pm-v">3 554 шт.</div></div>
+              <div class="pm"><div class="pm-l">% выкупа</div><div class="pm-v a">56%</div></div>
+              <div class="pm"><div class="pm-l">Маржа ~</div><div class="pm-v g">≈19%</div></div>
+              <div class="pm"><div class="pm-l">Доп.</div><div class="pm-v" style="font-size:11px">Ниша +size!</div></div>
+            </div>
+            <div class="pfoot">
+              <span class="tag tp">+size — изучить</span>
+              <div class="bw"><span class="bl">Выкуп</span><div class="bb"><div class="bf" style="width:56%;background:#D97706"></div></div><span class="bl">56%</span></div>
+            </div>
+          </div>
+        </div>      </div>
+    </div>
+    <div class="cat-section" id="p-kompl">
+      <div class="stitle">Топ-10 товаров <span class="cnt">Комплекты · 30 дней · 18.08–16.09.2025</span></div>
+      <div class="insight">🏆 <strong>BIRKA ART арт. 105199860 в топ-10!</strong> 27 219 отзывов, 4.8★. Главные угрозы: WOMANHOLIC (~1000₽, дешевле нас), новинка мая 2025 уже на #4.</div>
+      <div class="plist">
+        <div class="pc">
+          <div class="rnk r1">1</div>
+          <img class="pphoto" src="https://basket-10.wbbasket.ru/vol2056/part205696/205696579/images/big/1.webp" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="фото" loading="lazy"/>
+          <div class="nophoto" style="display:none">🧺</div>
+          <div>
+            <div class="pn">Комплект нижнего белья кружевной прозрачный в сетку</div>
+            <div class="pb">Бренд: <span class="brand">A.V.S</span> · ИП Аракелян В.С. · арт. 205696579 <a class="wbl" href="https://www.wildberries.ru/catalog/205696579/detail.aspx" target="_blank">↗ WB</a></div>
+            <div class="pmets">
+              <div class="pm"><div class="pm-l">Выручка/мес</div><div class="pm-v">11,45 млн ₽</div></div>
+              <div class="pm"><div class="pm-l">Цена без СПП</div><div class="pm-v">1 710 ₽</div></div>
+              <div class="pm"><div class="pm-l">Заказы</div><div class="pm-v">6 829 шт.</div></div>
+              <div class="pm"><div class="pm-l">% выкупа</div><div class="pm-v g">70%</div></div>
+              <div class="pm"><div class="pm-l">Маржа ~</div><div class="pm-v g">≈20%</div></div>
+              <div class="pm"><div class="pm-l">Доп.</div><div class="pm-v" style="font-size:11px">Скидка 17%</div></div>
+            </div>
+            <div class="pfoot">
+              <span class="tag ta">⚠️ 12006 конкурент</span>
+              <div class="bw"><span class="bl">Выкуп</span><div class="bb"><div class="bf" style="width:70%;background:#059669"></div></div><span class="bl">70%</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pc">
+          <div class="rnk r2">2</div>
+          <img class="pphoto" src="https://basket-11.wbbasket.ru/vol2349/part234975/234975774/images/big/1.webp" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="фото" loading="lazy"/>
+          <div class="nophoto" style="display:none">🧺</div>
+          <div>
+            <div class="pn">Красивое нижнее белье комплект</div>
+            <div class="pb">Бренд: <span class="brand">WOMANHOLIC</span> · ИП Чумаков К.С. · арт. 234975774 <a class="wbl" href="https://www.wildberries.ru/catalog/234975774/detail.aspx" target="_blank">↗ WB</a></div>
+            <div class="pmets">
+              <div class="pm"><div class="pm-l">Выручка/мес</div><div class="pm-v">9,73 млн ₽</div></div>
+              <div class="pm"><div class="pm-l">Цена без СПП</div><div class="pm-v">1 009 ₽</div></div>
+              <div class="pm"><div class="pm-l">Заказы</div><div class="pm-v">10 425 шт.</div></div>
+              <div class="pm"><div class="pm-l">% выкупа</div><div class="pm-v g">70%</div></div>
+              <div class="pm"><div class="pm-l">Маржа ~</div><div class="pm-v g">≈16%</div></div>
+              <div class="pm"><div class="pm-l">Доп.</div><div class="pm-v" style="font-size:11px">Упущ. 5,27 млн!</div></div>
+            </div>
+            <div class="pfoot">
+              <span class="tag ta">⚠️ 12006 конкурент</span><span class="tag tr">5364 шт упущено</span>
+              <div class="bw"><span class="bl">Выкуп</span><div class="bb"><div class="bf" style="width:70%;background:#059669"></div></div><span class="bl">70%</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pc">
+          <div class="rnk r3">3</div>
+          <img class="pphoto" src="https://basket-09.wbbasket.ru/vol1658/part165873/165873541/images/big/1.webp" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="фото" loading="lazy"/>
+          <div class="nophoto" style="display:none">🧺</div>
+          <div>
+            <div class="pn">Женское нижнее белье комплект</div>
+            <div class="pb">Бренд: <span class="brand">Empathy!</span> · ИП Полухин В. · арт. 165873541 <a class="wbl" href="https://www.wildberries.ru/catalog/165873541/detail.aspx" target="_blank">↗ WB</a></div>
+            <div class="pmets">
+              <div class="pm"><div class="pm-l">Выручка/мес</div><div class="pm-v">9,42 млн ₽</div></div>
+              <div class="pm"><div class="pm-l">Цена без СПП</div><div class="pm-v">768 ₽</div></div>
+              <div class="pm"><div class="pm-l">Заказы</div><div class="pm-v">13 040 шт.</div></div>
+              <div class="pm"><div class="pm-l">% выкупа</div><div class="pm-v g">70%</div></div>
+              <div class="pm"><div class="pm-l">Маржа ~</div><div class="pm-v g">≈14%</div></div>
+              <div class="pm"><div class="pm-l">Доп.</div><div class="pm-v" style="font-size:11px">Скидка 76%</div></div>
+            </div>
+            <div class="pfoot">
+              <span class="tag tb">768₽ — масс</span>
+              <div class="bw"><span class="bl">Выкуп</span><div class="bb"><div class="bf" style="width:70%;background:#059669"></div></div><span class="bl">70%</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pc">
+          <div class="rnk ">4</div>
+          <img class="pphoto" src="https://basket-20.wbbasket.ru/vol4202/part420265/420265793/images/big/1.webp" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="фото" loading="lazy"/>
+          <div class="nophoto" style="display:none">🧺</div>
+          <div>
+            <div class="pn">Нижнее белье комплект кружевное (новинка)</div>
+            <div class="pb">Бренд: <span class="brand">WOMANHOLIC</span> · ИП Алексей · арт. 420265793 <a class="wbl" href="https://www.wildberries.ru/catalog/420265793/detail.aspx" target="_blank">↗ WB</a></div>
+            <div class="pmets">
+              <div class="pm"><div class="pm-l">Выручка/мес</div><div class="pm-v">6,42 млн ₽</div></div>
+              <div class="pm"><div class="pm-l">Цена без СПП</div><div class="pm-v">1 149 ₽</div></div>
+              <div class="pm"><div class="pm-l">Заказы</div><div class="pm-v">5 666 шт.</div></div>
+              <div class="pm"><div class="pm-l">% выкупа</div><div class="pm-v g">70%</div></div>
+              <div class="pm"><div class="pm-l">Маржа ~</div><div class="pm-v g">≈16%</div></div>
+              <div class="pm"><div class="pm-l">Доп.</div><div class="pm-v" style="font-size:11px">Май 2025 ↑</div></div>
+            </div>
+            <div class="pfoot">
+              <span class="tag ta">Новинка — быстрый рост!</span>
+              <div class="bw"><span class="bl">Выкуп</span><div class="bb"><div class="bf" style="width:70%;background:#059669"></div></div><span class="bl">70%</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pc">
+          <div class="rnk ">5</div>
+          <img class="pphoto" src="https://basket-14.wbbasket.ru/vol2760/part276011/276011774/images/big/1.webp" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="фото" loading="lazy"/>
+          <div class="nophoto" style="display:none">🧺</div>
+          <div>
+            <div class="pn">Набор комплектов нижнего белья с пушапом</div>
+            <div class="pb">Бренд: <span class="brand">СARVI</span> · ИП Тимофеев М.С. · арт. 276011774 <a class="wbl" href="https://www.wildberries.ru/catalog/276011774/detail.aspx" target="_blank">↗ WB</a></div>
+            <div class="pmets">
+              <div class="pm"><div class="pm-l">Выручка/мес</div><div class="pm-v">6,28 млн ₽</div></div>
+              <div class="pm"><div class="pm-l">Цена без СПП</div><div class="pm-v">1 285 ₽</div></div>
+              <div class="pm"><div class="pm-l">Заказы</div><div class="pm-v">5 016 шт.</div></div>
+              <div class="pm"><div class="pm-l">% выкупа</div><div class="pm-v g">70%</div></div>
+              <div class="pm"><div class="pm-l">Маржа ~</div><div class="pm-v g">≈18%</div></div>
+              <div class="pm"><div class="pm-l">Доп.</div><div class="pm-v" style="font-size:11px">Скидка 76%</div></div>
+            </div>
+            <div class="pfoot">
+              <span class="tag ta">⚠️ 12005 похож</span>
+              <div class="bw"><span class="bl">Выкуп</span><div class="bb"><div class="bf" style="width:70%;background:#059669"></div></div><span class="bl">70%</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pc">
+          <div class="rnk ">6</div>
+          <img class="pphoto" src="https://basket-12.wbbasket.ru/vol2367/part236728/236728925/images/big/1.webp" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="фото" loading="lazy"/>
+          <div class="nophoto" style="display:none">🧺</div>
+          <div>
+            <div class="pn">Красивый комплект нижнего белья</div>
+            <div class="pb">Бренд: <span class="brand">KVINMAD</span> · KVINMAD · арт. 236728925 <a class="wbl" href="https://www.wildberries.ru/catalog/236728925/detail.aspx" target="_blank">↗ WB</a></div>
+            <div class="pmets">
+              <div class="pm"><div class="pm-l">Выручка/мес</div><div class="pm-v">6,18 млн ₽</div></div>
+              <div class="pm"><div class="pm-l">Цена без СПП</div><div class="pm-v">1 318 ₽</div></div>
+              <div class="pm"><div class="pm-l">Заказы</div><div class="pm-v">4 839 шт.</div></div>
+              <div class="pm"><div class="pm-l">% выкупа</div><div class="pm-v g">70%</div></div>
+              <div class="pm"><div class="pm-l">Маржа ~</div><div class="pm-v g">≈18%</div></div>
+              <div class="pm"><div class="pm-l">Доп.</div><div class="pm-v" style="font-size:11px">Скидка 79%</div></div>
+            </div>
+            <div class="pfoot">
+              <span class="tag ta">⚠️ 12006 конкурент</span>
+              <div class="bw"><span class="bl">Выкуп</span><div class="bb"><div class="bf" style="width:70%;background:#059669"></div></div><span class="bl">70%</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pc">
+          <div class="rnk ">7</div>
+          <img class="pphoto" src="https://basket-16.wbbasket.ru/vol3295/part329509/329509035/images/big/1.webp" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="фото" loading="lazy"/>
+          <div class="nophoto" style="display:none">🧺</div>
+          <div>
+            <div class="pn">Комплект нижнего белья атласный кружевной</div>
+            <div class="pb">Бренд: <span class="brand">LORANTIS AURA</span> · ИП Толмачев В. · арт. 329509035 <a class="wbl" href="https://www.wildberries.ru/catalog/329509035/detail.aspx" target="_blank">↗ WB</a></div>
+            <div class="pmets">
+              <div class="pm"><div class="pm-l">Выручка/мес</div><div class="pm-v">6,09 млн ₽</div></div>
+              <div class="pm"><div class="pm-l">Цена без СПП</div><div class="pm-v">2 509 ₽</div></div>
+              <div class="pm"><div class="pm-l">Заказы</div><div class="pm-v">2 462 шт.</div></div>
+              <div class="pm"><div class="pm-l">% выкупа</div><div class="pm-v g">70%</div></div>
+              <div class="pm"><div class="pm-l">Маржа ~</div><div class="pm-v g">≈21%</div></div>
+              <div class="pm"><div class="pm-l">Доп.</div><div class="pm-v" style="font-size:11px">Скидка 50%</div></div>
+            </div>
+            <div class="pfoot">
+              <span class="tag tp">Атлас — новая ниша?</span>
+              <div class="bw"><span class="bl">Выкуп</span><div class="bb"><div class="bf" style="width:70%;background:#059669"></div></div><span class="bl">70%</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pc">
+          <div class="rnk ">8</div>
+          <img class="pphoto" src="https://basket-11.wbbasket.ru/vol2181/part218117/218117768/images/big/1.webp" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="фото" loading="lazy"/>
+          <div class="nophoto" style="display:none">🧺</div>
+          <div>
+            <div class="pn">Нижнее белье комплект</div>
+            <div class="pb">Бренд: <span class="brand">ULBA store</span> · ULBA store · арт. 218117768 <a class="wbl" href="https://www.wildberries.ru/catalog/218117768/detail.aspx" target="_blank">↗ WB</a></div>
+            <div class="pmets">
+              <div class="pm"><div class="pm-l">Выручка/мес</div><div class="pm-v">6,04 млн ₽</div></div>
+              <div class="pm"><div class="pm-l">Цена без СПП</div><div class="pm-v">1 384 ₽</div></div>
+              <div class="pm"><div class="pm-l">Заказы</div><div class="pm-v">4 418 шт.</div></div>
+              <div class="pm"><div class="pm-l">% выкупа</div><div class="pm-v g">70%</div></div>
+              <div class="pm"><div class="pm-l">Маржа ~</div><div class="pm-v g">≈18%</div></div>
+              <div class="pm"><div class="pm-l">Доп.</div><div class="pm-v" style="font-size:11px">Скидка 72%</div></div>
+            </div>
+            <div class="pfoot">
+              <span class="tag ta">⚠️ 12006 конкурент</span>
+              <div class="bw"><span class="bl">Выкуп</span><div class="bb"><div class="bf" style="width:70%;background:#059669"></div></div><span class="bl">70%</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pc">
+          <div class="rnk ">9</div>
+          <img class="pphoto" src="https://basket-12.wbbasket.ru/vol2300/part230061/230061781/images/big/1.webp" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="фото" loading="lazy"/>
+          <div class="nophoto" style="display:none">🧺</div>
+          <div>
+            <div class="pn">Нижнее белье комплект кружевной с пушапом</div>
+            <div class="pb">Бренд: <span class="brand">IIDA</span> · ИП Каюмова И.Р. · арт. 230061781 <a class="wbl" href="https://www.wildberries.ru/catalog/230061781/detail.aspx" target="_blank">↗ WB</a></div>
+            <div class="pmets">
+              <div class="pm"><div class="pm-l">Выручка/мес</div><div class="pm-v">5,89 млн ₽</div></div>
+              <div class="pm"><div class="pm-l">Цена без СПП</div><div class="pm-v">1 795 ₽</div></div>
+              <div class="pm"><div class="pm-l">Заказы</div><div class="pm-v">3 284 шт.</div></div>
+              <div class="pm"><div class="pm-l">% выкупа</div><div class="pm-v g">70%</div></div>
+              <div class="pm"><div class="pm-l">Маржа ~</div><div class="pm-v g">≈19%</div></div>
+              <div class="pm"><div class="pm-l">Доп.</div><div class="pm-v" style="font-size:11px">Скидка 57%</div></div>
+            </div>
+            <div class="pfoot">
+              <span class="tag ta">⚠️ 12006 конкурент</span>
+              <div class="bw"><span class="bl">Выкуп</span><div class="bb"><div class="bf" style="width:70%;background:#059669"></div></div><span class="bl">70%</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pc">
+          <div class="rnk rba">★</div>
+          <img class="pphoto" src="https://basket-06.wbbasket.ru/vol1051/part105199/105199860/images/big/1.webp" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="BIRKA" loading="lazy"/>
+          <div class="nophoto" style="display:none">🖤</div>
+          <div>
+            <div class="pn">Бесшовное белье комплект 12006 / черный</div>
+            <div class="pb">Бренд: <span class="you">BIRKA ART</span> · арт. 105199860 · <strong style="color:#059669">★ ВАШ ТОВАР В ТОП-10!</strong> <a class="wbl" href="https://www.wildberries.ru/catalog/105199860/detail.aspx" target="_blank">↗ WB</a></div>
+            <div class="pmets">
+              <div class="pm"><div class="pm-l">Оценка выручки</div><div class="pm-v g">~5,5 млн ₽</div></div>
+              <div class="pm"><div class="pm-l">Отзывы</div><div class="pm-v g">27 219 · 4.8★</div></div>
+              <div class="pm"><div class="pm-l">Остаток</div><div class="pm-v">1 789 шт.</div></div>
+              <div class="pm"><div class="pm-l">Рейтинг</div><div class="pm-v g">4.8 из 5</div></div>
+              <div class="pm"><div class="pm-l">SKU</div><div class="pm-v">12006/черный</div></div>
+              <div class="pm"><div class="pm-l">Позиция</div><div class="pm-v g">Топ-10 ✓</div></div>
+            </div>
+            <div class="pfoot"><span class="tag tg">🏆 BIRKA ART в топ-10</span><span class="tag tg">27к отзывов — огромное преим.</span></div>
+          </div>
+        </div>      </div>
+    </div>
+    <div class="cat-section" id="p-bodi">
+      <div class="stitle">Топ-10 товаров <span class="cnt">Боди · 30 дней · 18.08–16.09.2025</span></div>
+      <div class="insight">💡 WAISTLINE монополизировал топ — 3 из 10 мест (позиции 1, 5, 9). Выкуп категории низкий 45%. Ваши боди конкурентоспособны по цене vs s.kaifei и I.RE.KO.</div>
+      <div class="plist">
+        <div class="pc">
+          <div class="rnk r1">1</div>
+          <img class="pphoto" src="https://basket-13.wbbasket.ru/vol2609/part260986/260986136/images/big/1.webp" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="фото" loading="lazy"/>
+          <div class="nophoto" style="display:none">🧺</div>
+          <div>
+            <div class="pn">Утягивающее боди с шортами моделирующий</div>
+            <div class="pb">Бренд: <span class="brand">WAISTLINE</span> · ООО "ЛИНИЯ ТАЛИИ" · арт. 260986136 <a class="wbl" href="https://www.wildberries.ru/catalog/260986136/detail.aspx" target="_blank">↗ WB</a></div>
+            <div class="pmets">
+              <div class="pm"><div class="pm-l">Выручка/мес</div><div class="pm-v">10,28 млн ₽</div></div>
+              <div class="pm"><div class="pm-l">Цена без СПП</div><div class="pm-v">4 338 ₽</div></div>
+              <div class="pm"><div class="pm-l">Заказы</div><div class="pm-v">2 505 шт.</div></div>
+              <div class="pm"><div class="pm-l">% выкупа</div><div class="pm-v r">45%</div></div>
+              <div class="pm"><div class="pm-l">Маржа ~</div><div class="pm-v g">≈21%</div></div>
+              <div class="pm"><div class="pm-l">Доп.</div><div class="pm-v" style="font-size:11px">Скидка 65%</div></div>
+            </div>
+            <div class="pfoot">
+              <span class="tag tr">❌ Нет аналога</span><span class="tag tp">Утяжка+шорты ниша</span>
+              <div class="bw"><span class="bl">Выкуп</span><div class="bb"><div class="bf" style="width:45%;background:#DC2626"></div></div><span class="bl">45%</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pc">
+          <div class="rnk r2">2</div>
+          <img class="pphoto" src="https://basket-05.wbbasket.ru/vol889/part88926/88926053/images/big/1.webp" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="фото" loading="lazy"/>
+          <div class="nophoto" style="display:none">🧺</div>
+          <div>
+            <div class="pn">Корректирующее боди с чашечками</div>
+            <div class="pb">Бренд: <span class="brand">s.kaifei</span> · ИП Никулин А.Н. · арт. 88926053 <a class="wbl" href="https://www.wildberries.ru/catalog/88926053/detail.aspx" target="_blank">↗ WB</a></div>
+            <div class="pmets">
+              <div class="pm"><div class="pm-l">Выручка/мес</div><div class="pm-v">10,13 млн ₽</div></div>
+              <div class="pm"><div class="pm-l">Цена без СПП</div><div class="pm-v">2 197 ₽</div></div>
+              <div class="pm"><div class="pm-l">Заказы</div><div class="pm-v">4 738 шт.</div></div>
+              <div class="pm"><div class="pm-l">% выкупа</div><div class="pm-v r">45%</div></div>
+              <div class="pm"><div class="pm-l">Маржа ~</div><div class="pm-v g">≈20%</div></div>
+              <div class="pm"><div class="pm-l">Доп.</div><div class="pm-v" style="font-size:11px">Скидка 69%</div></div>
+            </div>
+            <div class="pfoot">
+              <span class="tag ta">⚠️ Боди BIRKA конкурент</span>
+              <div class="bw"><span class="bl">Выкуп</span><div class="bb"><div class="bf" style="width:45%;background:#DC2626"></div></div><span class="bl">45%</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pc">
+          <div class="rnk r3">3</div>
+          <img class="pphoto" src="https://basket-09.wbbasket.ru/vol1780/part178096/178096207/images/big/1.webp" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="фото" loading="lazy"/>
+          <div class="nophoto" style="display:none">🧺</div>
+          <div>
+            <div class="pn">Боди утягивающее корсет вечернее</div>
+            <div class="pb">Бренд: <span class="brand">I.RE.KO</span> · i.RE.KO · арт. 178096207 <a class="wbl" href="https://www.wildberries.ru/catalog/178096207/detail.aspx" target="_blank">↗ WB</a></div>
+            <div class="pmets">
+              <div class="pm"><div class="pm-l">Выручка/мес</div><div class="pm-v">8,74 млн ₽</div></div>
+              <div class="pm"><div class="pm-l">Цена без СПП</div><div class="pm-v">2 083 ₽</div></div>
+              <div class="pm"><div class="pm-l">Заказы</div><div class="pm-v">4 380 шт.</div></div>
+              <div class="pm"><div class="pm-l">% выкупа</div><div class="pm-v r">45%</div></div>
+              <div class="pm"><div class="pm-l">Маржа ~</div><div class="pm-v g">≈19%</div></div>
+              <div class="pm"><div class="pm-l">Доп.</div><div class="pm-v" style="font-size:11px">Скидка 57%</div></div>
+            </div>
+            <div class="pfoot">
+              <span class="tag ta">⚠️ Конкурент боди BIRKA</span>
+              <div class="bw"><span class="bl">Выкуп</span><div class="bb"><div class="bf" style="width:45%;background:#DC2626"></div></div><span class="bl">45%</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pc">
+          <div class="rnk ">4</div>
+          <img class="pphoto" src="https://basket-06.wbbasket.ru/vol986/part98698/98698045/images/big/1.webp" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="фото" loading="lazy"/>
+          <div class="nophoto" style="display:none">🧺</div>
+          <div>
+            <div class="pn">Боди утягивающее корректирующее живот</div>
+            <div class="pb">Бренд: <span class="brand">LizziGo</span> · ИП Дьяконов А.В. · арт. 98698045 <a class="wbl" href="https://www.wildberries.ru/catalog/98698045/detail.aspx" target="_blank">↗ WB</a></div>
+            <div class="pmets">
+              <div class="pm"><div class="pm-l">Выручка/мес</div><div class="pm-v">8,50 млн ₽</div></div>
+              <div class="pm"><div class="pm-l">Цена без СПП</div><div class="pm-v">2 270 ₽</div></div>
+              <div class="pm"><div class="pm-l">Заказы</div><div class="pm-v">3 805 шт.</div></div>
+              <div class="pm"><div class="pm-l">% выкупа</div><div class="pm-v r">45%</div></div>
+              <div class="pm"><div class="pm-l">Маржа ~</div><div class="pm-v g">≈19%</div></div>
+              <div class="pm"><div class="pm-l">Доп.</div><div class="pm-v" style="font-size:11px">Упущ. 2,98 млн!</div></div>
+            </div>
+            <div class="pfoot">
+              <span class="tag ta">⚠️ Конкурент</span><span class="tag tr">1322 шт упущено</span>
+              <div class="bw"><span class="bl">Выкуп</span><div class="bb"><div class="bf" style="width:45%;background:#DC2626"></div></div><span class="bl">45%</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pc">
+          <div class="rnk ">5</div>
+          <img class="pphoto" src="https://basket-12.wbbasket.ru/vol2411/part241116/241116339/images/big/1.webp" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="фото" loading="lazy"/>
+          <div class="nophoto" style="display:none">🧺</div>
+          <div>
+            <div class="pn">Боди c чашками вечерний наряд без утяжки</div>
+            <div class="pb">Бренд: <span class="brand">WAISTLINE</span> · ООО "ЛИНИЯ ТАЛИИ" · арт. 241116339 <a class="wbl" href="https://www.wildberries.ru/catalog/241116339/detail.aspx" target="_blank">↗ WB</a></div>
+            <div class="pmets">
+              <div class="pm"><div class="pm-l">Выручка/мес</div><div class="pm-v">8,43 млн ₽</div></div>
+              <div class="pm"><div class="pm-l">Цена без СПП</div><div class="pm-v">4 152 ₽</div></div>
+              <div class="pm"><div class="pm-l">Заказы</div><div class="pm-v">2 159 шт.</div></div>
+              <div class="pm"><div class="pm-l">% выкупа</div><div class="pm-v r">45%</div></div>
+              <div class="pm"><div class="pm-l">Маржа ~</div><div class="pm-v g">≈21%</div></div>
+              <div class="pm"><div class="pm-l">Доп.</div><div class="pm-v" style="font-size:11px">Скидка 65%</div></div>
+            </div>
+            <div class="pfoot">
+              <span class="tag tp">WAISTLINE 2× в топ-5!</span>
+              <div class="bw"><span class="bl">Выкуп</span><div class="bb"><div class="bf" style="width:45%;background:#DC2626"></div></div><span class="bl">45%</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pc">
+          <div class="rnk ">6</div>
+          <img class="pphoto" src="https://basket-09.wbbasket.ru/vol1694/part169453/169453386/images/big/1.webp" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="фото" loading="lazy"/>
+          <div class="nophoto" style="display:none">🧺</div>
+          <div>
+            <div class="pn">Боди с длинным рукавом и вырезом</div>
+            <div class="pb">Бренд: <span class="brand">MeriLux</span> · ИП Хаустов В.В. · арт. 169453386 <a class="wbl" href="https://www.wildberries.ru/catalog/169453386/detail.aspx" target="_blank">↗ WB</a></div>
+            <div class="pmets">
+              <div class="pm"><div class="pm-l">Выручка/мес</div><div class="pm-v">7,70 млн ₽</div></div>
+              <div class="pm"><div class="pm-l">Цена без СПП</div><div class="pm-v">1 043 ₽</div></div>
+              <div class="pm"><div class="pm-l">Заказы</div><div class="pm-v">7 453 шт.</div></div>
+              <div class="pm"><div class="pm-l">% выкупа</div><div class="pm-v r">45%</div></div>
+              <div class="pm"><div class="pm-l">Маржа ~</div><div class="pm-v g">≈15%</div></div>
+              <div class="pm"><div class="pm-l">Доп.</div><div class="pm-v" style="font-size:11px">Скидка 9%</div></div>
+            </div>
+            <div class="pfoot">
+              <span class="tag tb">Длинный рукав — другая ниша</span>
+              <div class="bw"><span class="bl">Выкуп</span><div class="bb"><div class="bf" style="width:45%;background:#DC2626"></div></div><span class="bl">45%</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pc">
+          <div class="rnk ">7</div>
+          <img class="pphoto" src="https://basket-17.wbbasket.ru/vol3372/part337272/337272826/images/big/1.webp" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="фото" loading="lazy"/>
+          <div class="nophoto" style="display:none">🧺</div>
+          <div>
+            <div class="pn">Боди женское длинным рукавом коричневый</div>
+            <div class="pb">Бренд: <span class="brand">JULI HULI</span> · ИП Певец Ю.В. · арт. 337272826 <a class="wbl" href="https://www.wildberries.ru/catalog/337272826/detail.aspx" target="_blank">↗ WB</a></div>
+            <div class="pmets">
+              <div class="pm"><div class="pm-l">Выручка/мес</div><div class="pm-v">7,45 млн ₽</div></div>
+              <div class="pm"><div class="pm-l">Цена без СПП</div><div class="pm-v">1 667 ₽</div></div>
+              <div class="pm"><div class="pm-l">Заказы</div><div class="pm-v">4 544 шт.</div></div>
+              <div class="pm"><div class="pm-l">% выкупа</div><div class="pm-v r">45%</div></div>
+              <div class="pm"><div class="pm-l">Маржа ~</div><div class="pm-v g">≈18%</div></div>
+              <div class="pm"><div class="pm-l">Доп.</div><div class="pm-v" style="font-size:11px">Упущ. 2,07 млн!</div></div>
+            </div>
+            <div class="pfoot">
+              <span class="tag tr">❌ Нет аналога</span>
+              <div class="bw"><span class="bl">Выкуп</span><div class="bb"><div class="bf" style="width:45%;background:#DC2626"></div></div><span class="bl">45%</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pc">
+          <div class="rnk ">8</div>
+          <img class="pphoto" src="https://basket-09.wbbasket.ru/vol1570/part157087/157087122/images/big/1.webp" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="фото" loading="lazy"/>
+          <div class="nophoto" style="display:none">🧺</div>
+          <div>
+            <div class="pn">Боди черное утягивающее</div>
+            <div class="pb">Бренд: <span class="brand">NYYX</span> · ООО МИНИСО РУС · арт. 157087122 <a class="wbl" href="https://www.wildberries.ru/catalog/157087122/detail.aspx" target="_blank">↗ WB</a></div>
+            <div class="pmets">
+              <div class="pm"><div class="pm-l">Выручка/мес</div><div class="pm-v">5,90 млн ₽</div></div>
+              <div class="pm"><div class="pm-l">Цена без СПП</div><div class="pm-v">4 057 ₽</div></div>
+              <div class="pm"><div class="pm-l">Заказы</div><div class="pm-v">1 466 шт.</div></div>
+              <div class="pm"><div class="pm-l">% выкупа</div><div class="pm-v r">45%</div></div>
+              <div class="pm"><div class="pm-l">Маржа ~</div><div class="pm-v g">≈20%</div></div>
+              <div class="pm"><div class="pm-l">Доп.</div><div class="pm-v" style="font-size:11px">Скидка 84%</div></div>
+            </div>
+            <div class="pfoot">
+              <span class="tag tp">Высокий чек сегмент</span>
+              <div class="bw"><span class="bl">Выкуп</span><div class="bb"><div class="bf" style="width:45%;background:#DC2626"></div></div><span class="bl">45%</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pc">
+          <div class="rnk ">9</div>
+          <img class="pphoto" src="https://basket-14.wbbasket.ru/vol2798/part279848/279848329/images/big/1.webp" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="фото" loading="lazy"/>
+          <div class="nophoto" style="display:none">🧺</div>
+          <div>
+            <div class="pn">Боди майка утягивающая</div>
+            <div class="pb">Бренд: <span class="brand">WAISTLINE</span> · ООО "ЛИНИЯ ТАЛИИ" · арт. 279848329 <a class="wbl" href="https://www.wildberries.ru/catalog/279848329/detail.aspx" target="_blank">↗ WB</a></div>
+            <div class="pmets">
+              <div class="pm"><div class="pm-l">Выручка/мес</div><div class="pm-v">5,39 млн ₽</div></div>
+              <div class="pm"><div class="pm-l">Цена без СПП</div><div class="pm-v">3 214 ₽</div></div>
+              <div class="pm"><div class="pm-l">Заказы</div><div class="pm-v">1 846 шт.</div></div>
+              <div class="pm"><div class="pm-l">% выкупа</div><div class="pm-v r">45%</div></div>
+              <div class="pm"><div class="pm-l">Маржа ~</div><div class="pm-v g">≈20%</div></div>
+              <div class="pm"><div class="pm-l">Доп.</div><div class="pm-v" style="font-size:11px">Скидка 60%</div></div>
+            </div>
+            <div class="pfoot">
+              <span class="tag tp">WAISTLINE 3× в топ-10!</span>
+              <div class="bw"><span class="bl">Выкуп</span><div class="bb"><div class="bf" style="width:45%;background:#DC2626"></div></div><span class="bl">45%</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pc">
+          <div class="rnk ">10</div>
+          <img class="pphoto" src="https://basket-10.wbbasket.ru/vol1881/part188195/188195838/images/big/1.webp" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="фото" loading="lazy"/>
+          <div class="nophoto" style="display:none">🧺</div>
+          <div>
+            <div class="pn">Боди с длинным рукавом черное с молнией</div>
+            <div class="pb">Бренд: <span class="brand">НАКИН</span> · ИП Кузнецов К. · арт. 188195838 <a class="wbl" href="https://www.wildberries.ru/catalog/188195838/detail.aspx" target="_blank">↗ WB</a></div>
+            <div class="pmets">
+              <div class="pm"><div class="pm-l">Выручка/мес</div><div class="pm-v">4,90 млн ₽</div></div>
+              <div class="pm"><div class="pm-l">Цена без СПП</div><div class="pm-v">1 973 ₽</div></div>
+              <div class="pm"><div class="pm-l">Заказы</div><div class="pm-v">2 702 шт.</div></div>
+              <div class="pm"><div class="pm-l">% выкупа</div><div class="pm-v r">45%</div></div>
+              <div class="pm"><div class="pm-l">Маржа ~</div><div class="pm-v g">≈19%</div></div>
+              <div class="pm"><div class="pm-l">Доп.</div><div class="pm-v" style="font-size:11px">Скидка 65%</div></div>
+            </div>
+            <div class="pfoot">
+              <span class="tag tr">❌ Нет аналога</span>
+              <div class="bw"><span class="bl">Выкуп</span><div class="bb"><div class="bf" style="width:45%;background:#DC2626"></div></div><span class="bl">45%</span></div>
+            </div>
+          </div>
+        </div>      </div>
+    </div>
+    <div class="cat-section" id="p-trus-zh">
+      <div class="stitle">Топ-10 товаров <span class="cnt">Трусы женские · 30 дней · 18.08–16.09.2025</span></div>
+      <div class="insight">💡 Jordi доминирует — 4–5 мест через разные ИП и цвета. Выкуп 72% — лучший по вашим категориям. TALIA (BIRKA ART) — новинка в правильной нише.</div>
+      <div class="plist">
+        <div class="pc">
+          <div class="rnk r1">1</div>
+          <img class="pphoto" src="https://basket-08.wbbasket.ru/vol1443/part144337/144337321/images/big/1.webp" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="фото" loading="lazy"/>
+          <div class="nophoto" style="display:none">🧺</div>
+          <div>
+            <div class="pn">Трусы слипы набор</div>
+            <div class="pb">Бренд: <span class="brand">OneWish</span> · ИП РАХМАН А.М. · арт. 144337321 <a class="wbl" href="https://www.wildberries.ru/catalog/144337321/detail.aspx" target="_blank">↗ WB</a></div>
+            <div class="pmets">
+              <div class="pm"><div class="pm-l">Выручка/мес</div><div class="pm-v">25,47 млн ₽</div></div>
+              <div class="pm"><div class="pm-l">Цена без СПП</div><div class="pm-v">1 456 ₽</div></div>
+              <div class="pm"><div class="pm-l">Заказы</div><div class="pm-v">18 794 шт.</div></div>
+              <div class="pm"><div class="pm-l">% выкупа</div><div class="pm-v g">72%</div></div>
+              <div class="pm"><div class="pm-l">Маржа ~</div><div class="pm-v g">≈19%</div></div>
+              <div class="pm"><div class="pm-l">Доп.</div><div class="pm-v" style="font-size:11px">Скидка 40%</div></div>
+            </div>
+            <div class="pfoot">
+              <span class="tag ta">⚠️ TALIA конкурент</span>
+              <div class="bw"><span class="bl">Выкуп</span><div class="bb"><div class="bf" style="width:72%;background:#059669"></div></div><span class="bl">72%</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pc">
+          <div class="rnk r2">2</div>
+          <img class="pphoto" src="https://basket-17.wbbasket.ru/vol3414/part341420/341420099/images/big/1.webp" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="фото" loading="lazy"/>
+          <div class="nophoto" style="display:none">🧺</div>
+          <div>
+            <div class="pn">Трусы хлопковые слипы набор 8 штук</div>
+            <div class="pb">Бренд: <span class="brand">KetraruM</span> · Кетрарь В.А. · арт. 341420099 <a class="wbl" href="https://www.wildberries.ru/catalog/341420099/detail.aspx" target="_blank">↗ WB</a></div>
+            <div class="pmets">
+              <div class="pm"><div class="pm-l">Выручка/мес</div><div class="pm-v">20,37 млн ₽</div></div>
+              <div class="pm"><div class="pm-l">Цена без СПП</div><div class="pm-v">834 ₽</div></div>
+              <div class="pm"><div class="pm-l">Заказы</div><div class="pm-v">25 874 шт.</div></div>
+              <div class="pm"><div class="pm-l">% выкупа</div><div class="pm-v g">72%</div></div>
+              <div class="pm"><div class="pm-l">Маржа ~</div><div class="pm-v g">≈15%</div></div>
+              <div class="pm"><div class="pm-l">Доп.</div><div class="pm-v" style="font-size:11px">Апрель 2025 ↑</div></div>
+            </div>
+            <div class="pfoot">
+              <span class="tag ta">Новинка — быстрый рост!</span>
+              <div class="bw"><span class="bl">Выкуп</span><div class="bb"><div class="bf" style="width:72%;background:#059669"></div></div><span class="bl">72%</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pc">
+          <div class="rnk r3">3</div>
+          <img class="pphoto" src="https://basket-16.wbbasket.ru/vol3149/part314919/314919407/images/big/1.webp" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="фото" loading="lazy"/>
+          <div class="nophoto" style="display:none">🧺</div>
+          <div>
+            <div class="pn">Трусы слипы набор бесшовные 5 штук</div>
+            <div class="pb">Бренд: <span class="brand">Jordi</span> · ИП Орлов Г.Ю. · арт. 314919407 <a class="wbl" href="https://www.wildberries.ru/catalog/314919407/detail.aspx" target="_blank">↗ WB</a></div>
+            <div class="pmets">
+              <div class="pm"><div class="pm-l">Выручка/мес</div><div class="pm-v">17,13 млн ₽</div></div>
+              <div class="pm"><div class="pm-l">Цена без СПП</div><div class="pm-v">896 ₽</div></div>
+              <div class="pm"><div class="pm-l">Заказы</div><div class="pm-v">20 615 шт.</div></div>
+              <div class="pm"><div class="pm-l">% выкупа</div><div class="pm-v g">72%</div></div>
+              <div class="pm"><div class="pm-l">Маржа ~</div><div class="pm-v g">≈16%</div></div>
+              <div class="pm"><div class="pm-l">Доп.</div><div class="pm-v" style="font-size:11px">Скидка 52%</div></div>
+            </div>
+            <div class="pfoot">
+              <span class="tag ta">⚠️ TALIA конкурент</span><span class="tag tp">Jordi доминирует</span>
+              <div class="bw"><span class="bl">Выкуп</span><div class="bb"><div class="bf" style="width:72%;background:#059669"></div></div><span class="bl">72%</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pc">
+          <div class="rnk ">4</div>
+          <img class="pphoto" src="https://basket-11.wbbasket.ru/vol2149/part214909/214909796/images/big/1.webp" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="фото" loading="lazy"/>
+          <div class="nophoto" style="display:none">🧺</div>
+          <div>
+            <div class="pn">Трусы слипы бесшовные набор 5 штук</div>
+            <div class="pb">Бренд: <span class="brand">Jordi</span> · ИП Орлов Г.Ю. · арт. 214909796 <a class="wbl" href="https://www.wildberries.ru/catalog/214909796/detail.aspx" target="_blank">↗ WB</a></div>
+            <div class="pmets">
+              <div class="pm"><div class="pm-l">Выручка/мес</div><div class="pm-v">15,90 млн ₽</div></div>
+              <div class="pm"><div class="pm-l">Цена без СПП</div><div class="pm-v">847 ₽</div></div>
+              <div class="pm"><div class="pm-l">Заказы</div><div class="pm-v">20 947 шт.</div></div>
+              <div class="pm"><div class="pm-l">% выкупа</div><div class="pm-v g">72%</div></div>
+              <div class="pm"><div class="pm-l">Маржа ~</div><div class="pm-v g">≈15%</div></div>
+              <div class="pm"><div class="pm-l">Доп.</div><div class="pm-v" style="font-size:11px">Скидка 56%</div></div>
+            </div>
+            <div class="pfoot">
+              <span class="tag ta">⚠️ TALIA конкурент</span>
+              <div class="bw"><span class="bl">Выкуп</span><div class="bb"><div class="bf" style="width:72%;background:#059669"></div></div><span class="bl">72%</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pc">
+          <div class="rnk ">5</div>
+          <img class="pphoto" src="https://basket-11.wbbasket.ru/vol2010/part201039/201039901/images/big/1.webp" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="фото" loading="lazy"/>
+          <div class="nophoto" style="display:none">🧺</div>
+          <div>
+            <div class="pn">Трусы слипы бесшовные с высокой посадкой 6шт</div>
+            <div class="pb">Бренд: <span class="brand">KODALIFE</span> · KODA · арт. 201039901 <a class="wbl" href="https://www.wildberries.ru/catalog/201039901/detail.aspx" target="_blank">↗ WB</a></div>
+            <div class="pmets">
+              <div class="pm"><div class="pm-l">Выручка/мес</div><div class="pm-v">15,86 млн ₽</div></div>
+              <div class="pm"><div class="pm-l">Цена без СПП</div><div class="pm-v">1 316 ₽</div></div>
+              <div class="pm"><div class="pm-l">Заказы</div><div class="pm-v">12 766 шт.</div></div>
+              <div class="pm"><div class="pm-l">% выкупа</div><div class="pm-v g">72%</div></div>
+              <div class="pm"><div class="pm-l">Маржа ~</div><div class="pm-v g">≈18%</div></div>
+              <div class="pm"><div class="pm-l">Доп.</div><div class="pm-v" style="font-size:11px">Остаток 45 232!</div></div>
+            </div>
+            <div class="pfoot">
+              <span class="tag ta">⚠️ TALIA высокая посадка</span><span class="tag tp">45к запас!</span>
+              <div class="bw"><span class="bl">Выкуп</span><div class="bb"><div class="bf" style="width:72%;background:#059669"></div></div><span class="bl">72%</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pc">
+          <div class="rnk ">6</div>
+          <img class="pphoto" src="https://basket-16.wbbasket.ru/vol3149/part314923/314923429/images/big/1.webp" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="фото" loading="lazy"/>
+          <div class="nophoto" style="display:none">🧺</div>
+          <div>
+            <div class="pn">Трусы слипы набор бесшовные 5 штук (цв.2)</div>
+            <div class="pb">Бренд: <span class="brand">Jordi</span> · ИП Орлов Г.Ю. · арт. 314923429 <a class="wbl" href="https://www.wildberries.ru/catalog/314923429/detail.aspx" target="_blank">↗ WB</a></div>
+            <div class="pmets">
+              <div class="pm"><div class="pm-l">Выручка/мес</div><div class="pm-v">15,56 млн ₽</div></div>
+              <div class="pm"><div class="pm-l">Цена без СПП</div><div class="pm-v">975 ₽</div></div>
+              <div class="pm"><div class="pm-l">Заказы</div><div class="pm-v">17 712 шт.</div></div>
+              <div class="pm"><div class="pm-l">% выкупа</div><div class="pm-v g">72%</div></div>
+              <div class="pm"><div class="pm-l">Маржа ~</div><div class="pm-v g">≈16%</div></div>
+              <div class="pm"><div class="pm-l">Доп.</div><div class="pm-v" style="font-size:11px">Скидка 53%</div></div>
+            </div>
+            <div class="pfoot">
+              <span class="tag tp">Jordi 3× в топ-6!</span>
+              <div class="bw"><span class="bl">Выкуп</span><div class="bb"><div class="bf" style="width:72%;background:#059669"></div></div><span class="bl">72%</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pc">
+          <div class="rnk ">7</div>
+          <img class="pphoto" src="https://basket-09.wbbasket.ru/vol1790/part179076/179076824/images/big/1.webp" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="фото" loading="lazy"/>
+          <div class="nophoto" style="display:none">🧺</div>
+          <div>
+            <div class="pn">Трусы бесшовные слипы набор 4 штуки</div>
+            <div class="pb">Бренд: <span class="brand">Jordi</span> · ИП Курдюков Д.Н. · арт. 179076824 <a class="wbl" href="https://www.wildberries.ru/catalog/179076824/detail.aspx" target="_blank">↗ WB</a></div>
+            <div class="pmets">
+              <div class="pm"><div class="pm-l">Выручка/мес</div><div class="pm-v">14,48 млн ₽</div></div>
+              <div class="pm"><div class="pm-l">Цена без СПП</div><div class="pm-v">789 ₽</div></div>
+              <div class="pm"><div class="pm-l">Заказы</div><div class="pm-v">20 184 шт.</div></div>
+              <div class="pm"><div class="pm-l">% выкупа</div><div class="pm-v g">72%</div></div>
+              <div class="pm"><div class="pm-l">Маржа ~</div><div class="pm-v g">≈15%</div></div>
+              <div class="pm"><div class="pm-l">Доп.</div><div class="pm-v" style="font-size:11px">Скидка 53%</div></div>
+            </div>
+            <div class="pfoot">
+              <span class="tag ta">⚠️ TALIA конкурент</span>
+              <div class="bw"><span class="bl">Выкуп</span><div class="bb"><div class="bf" style="width:72%;background:#059669"></div></div><span class="bl">72%</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pc">
+          <div class="rnk ">8</div>
+          <img class="pphoto" src="https://basket-12.wbbasket.ru/vol2381/part238118/238118606/images/big/1.webp" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="фото" loading="lazy"/>
+          <div class="nophoto" style="display:none">🧺</div>
+          <div>
+            <div class="pn">Трусы набор слипы высокие 5 штук</div>
+            <div class="pb">Бренд: <span class="brand">Charm Bodie</span> · ИП Панова Е.А. · арт. 238118606 <a class="wbl" href="https://www.wildberries.ru/catalog/238118606/detail.aspx" target="_blank">↗ WB</a></div>
+            <div class="pmets">
+              <div class="pm"><div class="pm-l">Выручка/мес</div><div class="pm-v">14,25 млн ₽</div></div>
+              <div class="pm"><div class="pm-l">Цена без СПП</div><div class="pm-v">968 ₽</div></div>
+              <div class="pm"><div class="pm-l">Заказы</div><div class="pm-v">15 013 шт.</div></div>
+              <div class="pm"><div class="pm-l">% выкупа</div><div class="pm-v g">72%</div></div>
+              <div class="pm"><div class="pm-l">Маржа ~</div><div class="pm-v g">≈16%</div></div>
+              <div class="pm"><div class="pm-l">Доп.</div><div class="pm-v" style="font-size:11px">Скидка 59%</div></div>
+            </div>
+            <div class="pfoot">
+              <span class="tag ta">⚠️ TALIA высокая посадка</span>
+              <div class="bw"><span class="bl">Выкуп</span><div class="bb"><div class="bf" style="width:72%;background:#059669"></div></div><span class="bl">72%</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pc">
+          <div class="rnk ">9</div>
+          <img class="pphoto" src="https://basket-22.wbbasket.ru/vol4657/part465755/465755759/images/big/1.webp" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="фото" loading="lazy"/>
+          <div class="nophoto" style="display:none">🧺</div>
+          <div>
+            <div class="pn">Трусы слипы высокие бесшовные набор 4 штуки</div>
+            <div class="pb">Бренд: <span class="brand">Jordi</span> · ИП Орлов Г.Ю. · арт. 465755759 <a class="wbl" href="https://www.wildberries.ru/catalog/465755759/detail.aspx" target="_blank">↗ WB</a></div>
+            <div class="pmets">
+              <div class="pm"><div class="pm-l">Выручка/мес</div><div class="pm-v">13,35 млн ₽</div></div>
+              <div class="pm"><div class="pm-l">Цена без СПП</div><div class="pm-v">722 ₽</div></div>
+              <div class="pm"><div class="pm-l">Заказы</div><div class="pm-v">20 333 шт.</div></div>
+              <div class="pm"><div class="pm-l">% выкупа</div><div class="pm-v g">72%</div></div>
+              <div class="pm"><div class="pm-l">Маржа ~</div><div class="pm-v g">≈14%</div></div>
+              <div class="pm"><div class="pm-l">Доп.</div><div class="pm-v" style="font-size:11px">Новинка июль 2025</div></div>
+            </div>
+            <div class="pfoot">
+              <span class="tag ta">Новинка — рост!</span>
+              <div class="bw"><span class="bl">Выкуп</span><div class="bb"><div class="bf" style="width:72%;background:#059669"></div></div><span class="bl">72%</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pc">
+          <div class="rnk ">10</div>
+          <img class="pphoto" src="https://basket-16.wbbasket.ru/vol3215/part321586/321586068/images/big/1.webp" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="фото" loading="lazy"/>
+          <div class="nophoto" style="display:none">🧺</div>
+          <div>
+            <div class="pn">Трусы хлопковые слипы набор 5 штук</div>
+            <div class="pb">Бренд: <span class="brand">KetraruM</span> · Кетрарь В.А. · арт. 321586068 <a class="wbl" href="https://www.wildberries.ru/catalog/321586068/detail.aspx" target="_blank">↗ WB</a></div>
+            <div class="pmets">
+              <div class="pm"><div class="pm-l">Выручка/мес</div><div class="pm-v">12,43 млн ₽</div></div>
+              <div class="pm"><div class="pm-l">Цена без СПП</div><div class="pm-v">574 ₽</div></div>
+              <div class="pm"><div class="pm-l">Заказы</div><div class="pm-v">23 580 шт.</div></div>
+              <div class="pm"><div class="pm-l">% выкупа</div><div class="pm-v g">72%</div></div>
+              <div class="pm"><div class="pm-l">Маржа ~</div><div class="pm-v g">≈12%</div></div>
+              <div class="pm"><div class="pm-l">Доп.</div><div class="pm-v" style="font-size:11px">574₽ низкий чек</div></div>
+            </div>
+            <div class="pfoot">
+              <span class="tag tb">574₽ — масс-сегмент</span>
+              <div class="bw"><span class="bl">Выкуп</span><div class="bb"><div class="bf" style="width:72%;background:#059669"></div></div><span class="bl">72%</span></div>
+            </div>
+          </div>
+        </div>      </div>
+    </div>
+    <div class="cat-section" id="p-trus-m">
+      <div class="stitle">Топ-10 товаров <span class="cnt">Трусы мужские · 30 дней · 18.08–16.09.2025</span></div>
+      <div class="insight">💡 <strong>Лучшая категория по метрикам:</strong> выкуп 80%, нет демпинга (11%), стабильный чек ~1168₽. TwinBody (март 2025) уже #2 — феноменальный рост новичка.</div>
+      <div class="plist">
+        <div class="pc">
+          <div class="rnk r1">1</div>
+          <img class="pphoto" src="https://basket-09.wbbasket.ru/vol1735/part173511/173511448/images/big/1.webp" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="фото" loading="lazy"/>
+          <div class="nophoto" style="display:none">🧺</div>
+          <div>
+            <div class="pn">Трусы боксеры набор 4 шт</div>
+            <div class="pb">Бренд: <span class="brand">smite</span> · ООО "МП ТРЕЙД" · арт. 173511448 <a class="wbl" href="https://www.wildberries.ru/catalog/173511448/detail.aspx" target="_blank">↗ WB</a></div>
+            <div class="pmets">
+              <div class="pm"><div class="pm-l">Выручка/мес</div><div class="pm-v">27,71 млн ₽</div></div>
+              <div class="pm"><div class="pm-l">Цена без СПП</div><div class="pm-v">921 ₽</div></div>
+              <div class="pm"><div class="pm-l">Заказы</div><div class="pm-v">31 025 шт.</div></div>
+              <div class="pm"><div class="pm-l">% выкупа</div><div class="pm-v g">80%</div></div>
+              <div class="pm"><div class="pm-l">Маржа ~</div><div class="pm-v g">≈18%</div></div>
+              <div class="pm"><div class="pm-l">Доп.</div><div class="pm-v" style="font-size:11px">Упущ. 6,04 млн!</div></div>
+            </div>
+            <div class="pfoot">
+              <span class="tag tr">❌ Нет аналога</span><span class="tag tp">Абсолютный лидер</span>
+              <div class="bw"><span class="bl">Выкуп</span><div class="bb"><div class="bf" style="width:80%;background:#059669"></div></div><span class="bl">80%</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pc">
+          <div class="rnk r2">2</div>
+          <img class="pphoto" src="https://basket-17.wbbasket.ru/vol3431/part343141/343141328/images/big/1.webp" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="фото" loading="lazy"/>
+          <div class="nophoto" style="display:none">🧺</div>
+          <div>
+            <div class="pn">Трусы боксеры Fukai мужские подростковые</div>
+            <div class="pb">Бренд: <span class="brand">TwinBody</span> · ИП Пынзарь А.Ю. · арт. 343141328 <a class="wbl" href="https://www.wildberries.ru/catalog/343141328/detail.aspx" target="_blank">↗ WB</a></div>
+            <div class="pmets">
+              <div class="pm"><div class="pm-l">Выручка/мес</div><div class="pm-v">23,65 млн ₽</div></div>
+              <div class="pm"><div class="pm-l">Цена без СПП</div><div class="pm-v">969 ₽</div></div>
+              <div class="pm"><div class="pm-l">Заказы</div><div class="pm-v">25 022 шт.</div></div>
+              <div class="pm"><div class="pm-l">% выкупа</div><div class="pm-v g">80%</div></div>
+              <div class="pm"><div class="pm-l">Маржа ~</div><div class="pm-v g">≈18%</div></div>
+              <div class="pm"><div class="pm-l">Доп.</div><div class="pm-v" style="font-size:11px">Остаток 47 499!</div></div>
+            </div>
+            <div class="pfoot">
+              <span class="tag ta">Март 2025 → мощный рост!</span>
+              <div class="bw"><span class="bl">Выкуп</span><div class="bb"><div class="bf" style="width:80%;background:#059669"></div></div><span class="bl">80%</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pc">
+          <div class="rnk r3">3</div>
+          <img class="pphoto" src="https://basket-07.wbbasket.ru/vol1259/part125983/125983320/images/big/1.webp" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="фото" loading="lazy"/>
+          <div class="nophoto" style="display:none">🧺</div>
+          <div>
+            <div class="pn">Трусы боксеры набор хлопковые</div>
+            <div class="pb">Бренд: <span class="brand">JOYCITY</span> · ООО "ТАЙКОНГ" · арт. 125983320 <a class="wbl" href="https://www.wildberries.ru/catalog/125983320/detail.aspx" target="_blank">↗ WB</a></div>
+            <div class="pmets">
+              <div class="pm"><div class="pm-l">Выручка/мес</div><div class="pm-v">20,12 млн ₽</div></div>
+              <div class="pm"><div class="pm-l">Цена без СПП</div><div class="pm-v">754 ₽</div></div>
+              <div class="pm"><div class="pm-l">Заказы</div><div class="pm-v">27 338 шт.</div></div>
+              <div class="pm"><div class="pm-l">% выкупа</div><div class="pm-v g">80%</div></div>
+              <div class="pm"><div class="pm-l">Маржа ~</div><div class="pm-v g">≈16%</div></div>
+              <div class="pm"><div class="pm-l">Доп.</div><div class="pm-v" style="font-size:11px">Скидка 62%</div></div>
+            </div>
+            <div class="pfoot">
+              <span class="tag tr">❌ Нет аналога</span>
+              <div class="bw"><span class="bl">Выкуп</span><div class="bb"><div class="bf" style="width:80%;background:#059669"></div></div><span class="bl">80%</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pc">
+          <div class="rnk ">4</div>
+          <img class="pphoto" src="https://basket-11.wbbasket.ru/vol2108/part210881/210881437/images/big/1.webp" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="фото" loading="lazy"/>
+          <div class="nophoto" style="display:none">🧺</div>
+          <div>
+            <div class="pn">Трусы боксеры набор 6шт</div>
+            <div class="pb">Бренд: <span class="brand">POWER BOXERS</span> · ИП Мурадян О.Д. · арт. 210881437 <a class="wbl" href="https://www.wildberries.ru/catalog/210881437/detail.aspx" target="_blank">↗ WB</a></div>
+            <div class="pmets">
+              <div class="pm"><div class="pm-l">Выручка/мес</div><div class="pm-v">19,53 млн ₽</div></div>
+              <div class="pm"><div class="pm-l">Цена без СПП</div><div class="pm-v">1 383 ₽</div></div>
+              <div class="pm"><div class="pm-l">Заказы</div><div class="pm-v">14 036 шт.</div></div>
+              <div class="pm"><div class="pm-l">% выкупа</div><div class="pm-v g">80%</div></div>
+              <div class="pm"><div class="pm-l">Маржа ~</div><div class="pm-v g">≈20%</div></div>
+              <div class="pm"><div class="pm-l">Доп.</div><div class="pm-v" style="font-size:11px">Скидка 10%</div></div>
+            </div>
+            <div class="pfoot">
+              <span class="tag tp">Скидка 10% = качество</span>
+              <div class="bw"><span class="bl">Выкуп</span><div class="bb"><div class="bf" style="width:80%;background:#059669"></div></div><span class="bl">80%</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pc">
+          <div class="rnk ">5</div>
+          <img class="pphoto" src="https://basket-07.wbbasket.ru/vol1146/part114600/114600201/images/big/1.webp" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="фото" loading="lazy"/>
+          <div class="nophoto" style="display:none">🧺</div>
+          <div>
+            <div class="pn">Трусы боксеры 6 шт набор</div>
+            <div class="pb">Бренд: <span class="brand">WUCHT</span> · ИП Мурадян А.А. · арт. 114600201 <a class="wbl" href="https://www.wildberries.ru/catalog/114600201/detail.aspx" target="_blank">↗ WB</a></div>
+            <div class="pmets">
+              <div class="pm"><div class="pm-l">Выручка/мес</div><div class="pm-v">17,72 млн ₽</div></div>
+              <div class="pm"><div class="pm-l">Цена без СПП</div><div class="pm-v">1 412 ₽</div></div>
+              <div class="pm"><div class="pm-l">Заказы</div><div class="pm-v">12 560 шт.</div></div>
+              <div class="pm"><div class="pm-l">% выкупа</div><div class="pm-v g">80%</div></div>
+              <div class="pm"><div class="pm-l">Маржа ~</div><div class="pm-v g">≈20%</div></div>
+              <div class="pm"><div class="pm-l">Доп.</div><div class="pm-v" style="font-size:11px">Скидка 30%</div></div>
+            </div>
+            <div class="pfoot">
+              <span class="tag tr">❌ Нет аналога</span>
+              <div class="bw"><span class="bl">Выкуп</span><div class="bb"><div class="bf" style="width:80%;background:#059669"></div></div><span class="bl">80%</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pc">
+          <div class="rnk ">6</div>
+          <img class="pphoto" src="https://basket-17.wbbasket.ru/vol3431/part343125/343125150/images/big/1.webp" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="фото" loading="lazy"/>
+          <div class="nophoto" style="display:none">🧺</div>
+          <div>
+            <div class="pn">Трусы боксеры Fukai мужские набор</div>
+            <div class="pb">Бренд: <span class="brand">TwinBody</span> · ИП Пынзарь А.Ю. · арт. 343125150 <a class="wbl" href="https://www.wildberries.ru/catalog/343125150/detail.aspx" target="_blank">↗ WB</a></div>
+            <div class="pmets">
+              <div class="pm"><div class="pm-l">Выручка/мес</div><div class="pm-v">17,44 млн ₽</div></div>
+              <div class="pm"><div class="pm-l">Цена без СПП</div><div class="pm-v">969 ₽</div></div>
+              <div class="pm"><div class="pm-l">Заказы</div><div class="pm-v">18 483 шт.</div></div>
+              <div class="pm"><div class="pm-l">% выкупа</div><div class="pm-v g">80%</div></div>
+              <div class="pm"><div class="pm-l">Маржа ~</div><div class="pm-v g">≈18%</div></div>
+              <div class="pm"><div class="pm-l">Доп.</div><div class="pm-v" style="font-size:11px">Скидка 65%</div></div>
+            </div>
+            <div class="pfoot">
+              <span class="tag tp">TwinBody 2× в топ-6!</span>
+              <div class="bw"><span class="bl">Выкуп</span><div class="bb"><div class="bf" style="width:80%;background:#059669"></div></div><span class="bl">80%</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pc">
+          <div class="rnk ">7</div>
+          <img class="pphoto" src="https://basket-09.wbbasket.ru/vol1767/part176792/176792502/images/big/1.webp" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="фото" loading="lazy"/>
+          <div class="nophoto" style="display:none">🧺</div>
+          <div>
+            <div class="pn">Трусы боксеры набор</div>
+            <div class="pb">Бренд: <span class="brand">BrandBoxers</span> · BrandBoxers Store · арт. 176792502 <a class="wbl" href="https://www.wildberries.ru/catalog/176792502/detail.aspx" target="_blank">↗ WB</a></div>
+            <div class="pmets">
+              <div class="pm"><div class="pm-l">Выручка/мес</div><div class="pm-v">15,35 млн ₽</div></div>
+              <div class="pm"><div class="pm-l">Цена без СПП</div><div class="pm-v">2 122 ₽</div></div>
+              <div class="pm"><div class="pm-l">Заказы</div><div class="pm-v">7 192 шт.</div></div>
+              <div class="pm"><div class="pm-l">% выкупа</div><div class="pm-v g">80%</div></div>
+              <div class="pm"><div class="pm-l">Маржа ~</div><div class="pm-v g">≈22%</div></div>
+              <div class="pm"><div class="pm-l">Доп.</div><div class="pm-v" style="font-size:11px">Скидка 16%</div></div>
+            </div>
+            <div class="pfoot">
+              <span class="tag tg">Высокий чек + маржа!</span>
+              <div class="bw"><span class="bl">Выкуп</span><div class="bb"><div class="bf" style="width:80%;background:#059669"></div></div><span class="bl">80%</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pc">
+          <div class="rnk ">8</div>
+          <img class="pphoto" src="https://basket-11.wbbasket.ru/vol2063/part206342/206342089/images/big/1.webp" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="фото" loading="lazy"/>
+          <div class="nophoto" style="display:none">🧺</div>
+          <div>
+            <div class="pn">Трусы боксеры набор (цв.2)</div>
+            <div class="pb">Бренд: <span class="brand">BrandBoxers</span> · BrandBoxers Store · арт. 206342089 <a class="wbl" href="https://www.wildberries.ru/catalog/206342089/detail.aspx" target="_blank">↗ WB</a></div>
+            <div class="pmets">
+              <div class="pm"><div class="pm-l">Выручка/мес</div><div class="pm-v">14,47 млн ₽</div></div>
+              <div class="pm"><div class="pm-l">Цена без СПП</div><div class="pm-v">2 123 ₽</div></div>
+              <div class="pm"><div class="pm-l">Заказы</div><div class="pm-v">7 095 шт.</div></div>
+              <div class="pm"><div class="pm-l">% выкупа</div><div class="pm-v g">80%</div></div>
+              <div class="pm"><div class="pm-l">Маржа ~</div><div class="pm-v g">≈22%</div></div>
+              <div class="pm"><div class="pm-l">Доп.</div><div class="pm-v" style="font-size:11px">Скидка 16%</div></div>
+            </div>
+            <div class="pfoot">
+              <span class="tag tg">BrandBoxers 2× в топ!</span>
+              <div class="bw"><span class="bl">Выкуп</span><div class="bb"><div class="bf" style="width:80%;background:#059669"></div></div><span class="bl">80%</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pc">
+          <div class="rnk ">9</div>
+          <img class="pphoto" src="https://basket-06.wbbasket.ru/vol950/part95040/95040240/images/big/1.webp" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="фото" loading="lazy"/>
+          <div class="nophoto" style="display:none">🧺</div>
+          <div>
+            <div class="pn">Трусы боксеры набор 4 шт</div>
+            <div class="pb">Бренд: <span class="brand">Secret Lavka</span> · Ющенко Г.Б. · арт. 95040240 <a class="wbl" href="https://www.wildberries.ru/catalog/95040240/detail.aspx" target="_blank">↗ WB</a></div>
+            <div class="pmets">
+              <div class="pm"><div class="pm-l">Выручка/мес</div><div class="pm-v">14,19 млн ₽</div></div>
+              <div class="pm"><div class="pm-l">Цена без СПП</div><div class="pm-v">1 448 ₽</div></div>
+              <div class="pm"><div class="pm-l">Заказы</div><div class="pm-v">9 970 шт.</div></div>
+              <div class="pm"><div class="pm-l">% выкупа</div><div class="pm-v g">80%</div></div>
+              <div class="pm"><div class="pm-l">Маржа ~</div><div class="pm-v g">≈20%</div></div>
+              <div class="pm"><div class="pm-l">Доп.</div><div class="pm-v" style="font-size:11px">Остаток 13 792</div></div>
+            </div>
+            <div class="pfoot">
+              <span class="tag tr">❌ Нет аналога</span>
+              <div class="bw"><span class="bl">Выкуп</span><div class="bb"><div class="bf" style="width:80%;background:#059669"></div></div><span class="bl">80%</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pc">
+          <div class="rnk ">10</div>
+          <img class="pphoto" src="https://basket-17.wbbasket.ru/vol3553/part355391/355391936/images/big/1.webp" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" alt="фото" loading="lazy"/>
+          <div class="nophoto" style="display:none">🧺</div>
+          <div>
+            <div class="pn">Трусы боксеры TOMMY HILFIGER набор 5 штук</div>
+            <div class="pb">Бренд: <span class="brand">TOMMY HILFIGER</span> · ИП Толстова Н.А. · арт. 355391936 <a class="wbl" href="https://www.wildberries.ru/catalog/355391936/detail.aspx" target="_blank">↗ WB</a></div>
+            <div class="pmets">
+              <div class="pm"><div class="pm-l">Выручка/мес</div><div class="pm-v">13,75 млн ₽</div></div>
+              <div class="pm"><div class="pm-l">Цена без СПП</div><div class="pm-v">1 548 ₽</div></div>
+              <div class="pm"><div class="pm-l">Заказы</div><div class="pm-v">9 896 шт.</div></div>
+              <div class="pm"><div class="pm-l">% выкупа</div><div class="pm-v g">80%</div></div>
+              <div class="pm"><div class="pm-l">Маржа ~</div><div class="pm-v g">≈20%</div></div>
+              <div class="pm"><div class="pm-l">Доп.</div><div class="pm-v" style="font-size:11px">Апрель 2025</div></div>
+            </div>
+            <div class="pfoot">
+              <span class="tag tp">Tommy — лицензия</span>
+              <div class="bw"><span class="bl">Выкуп</span><div class="bb"><div class="bf" style="width:80%;background:#059669"></div></div><span class="bl">80%</span></div>
+            </div>
+          </div>
+        </div>      </div>
+    </div>
+  </div><!-- viewProd -->
+  <div class="view-brand" id="viewBrand">
+    <div class="stitle">Топ бренды-конкуренты <span class="cnt">По всем категориям · 30 дней</span></div>
+    <div class="plist">
+
+      <div class="bc">
+        <div class="bc-h">
+          <div class="bn-r">
+            <div class="bnum">1</div>
+            <div><div class="bname">Jordi (ИП Орлов + ИП Курдюков)</div><div class="bskus">Трусы женские · 4–5 арт. в топ-10 · стратегия цветов / ИП</div></div>
+          </div>
+          <span class="tag ta">⚠️ TALIA конкурирует</span>
+        </div>
+        <div class="bmets">
+          <div class="pm"><div class="pm-l">Выручка/мес</div><div class="pm-v">~76 млн ₽</div></div>
+          <div class="pm"><div class="pm-l">Ср. цена</div><div class="pm-v">850 ₽</div></div>
+          <div class="pm"><div class="pm-l">% выкупа</div><div class="pm-v g">72%</div></div>
+          <div class="pm"><div class="pm-l">Маржа ~</div><div class="pm-v g">≈15%</div></div>
+        </div>
+      </div>
+      <div class="bc">
+        <div class="bc-h">
+          <div class="bn-r">
+            <div class="bnum">2</div>
+            <div><div class="bname">WAISTLINE / ООО "ЛИНИЯ ТАЛИИ"</div><div class="bskus">Боди + Майки · 8+ артикулов в топах · монополия сегмента</div></div>
+          </div>
+          <span class="tag tr">❌ Не конкурируем прямо</span>
+        </div>
+        <div class="bmets">
+          <div class="pm"><div class="pm-l">Выручка/мес</div><div class="pm-v">~65 млн ₽</div></div>
+          <div class="pm"><div class="pm-l">Ср. цена</div><div class="pm-v">3 000 ₽</div></div>
+          <div class="pm"><div class="pm-l">% выкупа</div><div class="pm-v g">45%</div></div>
+          <div class="pm"><div class="pm-l">Маржа ~</div><div class="pm-v g">≈20%</div></div>
+        </div>
+      </div>
+      <div class="bc">
+        <div class="bc-h">
+          <div class="bn-r">
+            <div class="bnum">3</div>
+            <div><div class="bname">TwinBody / ИП Пынзарь А.Ю.</div><div class="bskus">Трусы мужские · 2 арт. топ-6 · новичок март 2025 → феноменальный рост</div></div>
+          </div>
+          <span class="tag ta">⚠️ Следим за ростом</span>
+        </div>
+        <div class="bmets">
+          <div class="pm"><div class="pm-l">Выручка/мес</div><div class="pm-v">~41 млн ₽</div></div>
+          <div class="pm"><div class="pm-l">Ср. цена</div><div class="pm-v">969 ₽</div></div>
+          <div class="pm"><div class="pm-l">% выкупа</div><div class="pm-v g">80%</div></div>
+          <div class="pm"><div class="pm-l">Маржа ~</div><div class="pm-v g">≈18%</div></div>
+        </div>
+      </div>
+      <div class="bc">
+        <div class="bc-h">
+          <div class="bn-r">
+            <div class="bnum">4</div>
+            <div><div class="bname">BODY BRA / ИП Вороничева С.В.</div><div class="bskus">Бюстгальтеры · 3 арт. в топ-10 · стратегия цветов → скопировать для BIBI!</div></div>
+          </div>
+          <span class="tag ta">⚠️ BIBI конкурирует</span>
+        </div>
+        <div class="bmets">
+          <div class="pm"><div class="pm-l">Выручка/мес</div><div class="pm-v">~25 млн ₽</div></div>
+          <div class="pm"><div class="pm-l">Ср. цена</div><div class="pm-v">2 956 ₽</div></div>
+          <div class="pm"><div class="pm-l">% выкупа</div><div class="pm-v g">56%</div></div>
+          <div class="pm"><div class="pm-l">Маржа ~</div><div class="pm-v g">≈20%</div></div>
+        </div>
+      </div>
+      <div class="bc">
+        <div class="bc-h">
+          <div class="bn-r">
+            <div class="bnum">5</div>
+            <div><div class="bname">WOMANHOLIC</div><div class="bskus">Комплекты · 2 арт. в топ-4 · цена ниже BIRKA · новинка мая 2025 растёт</div></div>
+          </div>
+          <span class="tag ta">⚠️ 12006 конкурент</span>
+        </div>
+        <div class="bmets">
+          <div class="pm"><div class="pm-l">Выручка/мес</div><div class="pm-v">~16 млн ₽</div></div>
+          <div class="pm"><div class="pm-l">Ср. цена</div><div class="pm-v">1 079 ₽</div></div>
+          <div class="pm"><div class="pm-l">% выкупа</div><div class="pm-v g">70%</div></div>
+          <div class="pm"><div class="pm-l">Маржа ~</div><div class="pm-v g">≈16%</div></div>
+        </div>
+      </div>
+      <div class="bc">
+        <div class="bc-h">
+          <div class="bn-r">
+            <div class="bnum">6</div>
+            <div><div class="bname">KetraruM</div><div class="bskus">Трусы женские · апрель 2025 → уже #2 за 30д · агрессивный рост</div></div>
+          </div>
+          <span class="tag ta">⚠️ TALIA конкурент</span>
+        </div>
+        <div class="bmets">
+          <div class="pm"><div class="pm-l">Выручка/мес</div><div class="pm-v">~33 млн ₽</div></div>
+          <div class="pm"><div class="pm-l">Ср. цена</div><div class="pm-v">700 ₽</div></div>
+          <div class="pm"><div class="pm-l">% выкупа</div><div class="pm-v g">72%</div></div>
+          <div class="pm"><div class="pm-l">Маржа ~</div><div class="pm-v g">≈14%</div></div>
+        </div>
+      </div>
+      <div class="bc" style="border-color:#BBF7D0;border-width:1.5px">
+        <div class="bc-h">
+          <div class="bn-r">
+            <div class="bnum" style="background:var(--grn)">★</div>
+            <div><div class="bname">BIRKA ART</div><div class="bskus">228 SKU · 12006 в топ-10 комплектов · TALIA новинка · BIBI запускается</div></div>
+          </div>
+          <span class="tag tg">🏆 Ваша позиция</span>
+        </div>
+        <div class="bmets">
+          <div class="pm"><div class="pm-l">Оценка выручки</div><div class="pm-v g">~15 млн ₽</div></div>
+          <div class="pm"><div class="pm-l">Топ артикул</div><div class="pm-v">105199860</div></div>
+          <div class="pm"><div class="pm-l">Отзывы топа</div><div class="pm-v g">27 219 · 4.8★</div></div>
+          <div class="pm"><div class="pm-l">Рост</div><div class="pm-v g">TALIA + BIBI!</div></div>
+        </div>
+      </div>
+    </div>
+  </div><!-- viewBrand -->
+
+</div><!-- card-wrap -->
+
+<div class="ft">
+  <strong>BIRKA ART · Конкурентный анализ WB</strong><br>
+  Данные: Wildbox · Период: 18.08.2025 — 16.09.2025 (30 дней)<br>
+  Маржа = Выручка − (×35%) − (СПП×13%) − (доСПП×8%) − Логистика − Себестоимость<br>
+  <strong>Следующее обновление: понедельник 30.06.2026</strong> · Собирается через Claude in Chrome → размещён на GitHub Pages
+</div>
+
+</div><!-- page -->
+
+<script>
+const cats=['byust','kompl','bodi','trus-zh','trus-m'];
+document.querySelectorAll('.ct').forEach(t=>{
+  t.addEventListener('click',function(){
+    document.querySelectorAll('.ct').forEach(x=>x.classList.remove('on'));
+    this.classList.add('on');
+    const c=this.dataset.cat;
+    cats.forEach(id=>{
+      const s=document.getElementById('sum-'+id);
+      if(s)s.style.display=(id===c)?'grid':'none';
+      const p=document.getElementById('p-'+id);
+      if(p)p.classList.toggle('on',id===c);
+    });
+  });
+});
+function sv(v){
+  document.getElementById('viewProd').className='view-prod'+(v==='prod'?' on':'');
+  document.getElementById('viewBrand').className='view-brand'+(v==='brand'?' on':'');
+  document.getElementById('vP').className='vt'+(v==='prod'?' on':'');
+  document.getElementById('vB').className='vt'+(v==='brand'?' on':'');
+}
+</script>
+</body>
+</html>
